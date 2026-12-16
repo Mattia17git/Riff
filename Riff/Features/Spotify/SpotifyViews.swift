@@ -3,7 +3,7 @@ import UIKit
 import AuthenticationServices
 
 enum SpotifyBrand {
-    static let green = Color(red: 0.11, green: 0.73, blue: 0.33)
+    static let green = Color.primary
 }
 
 struct SpotifyConnectButton: View {
@@ -21,14 +21,14 @@ struct SpotifyConnectButton: View {
                 HStack(spacing: 10) {
                     if isConnecting {
                         ProgressView()
-                            .tint(.white)
+                            .tint(Color.inverse)
                     } else {
                         Image(systemName: "link")
                     }
                     Text("spotify.connect".localized)
                 }
                 .font(.headline)
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.inverse)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 15)
                 .background(SpotifyBrand.green, in: Capsule())
@@ -169,7 +169,7 @@ struct SpotifyDeveloperCard: View {
         HStack(alignment: .top, spacing: 10) {
             Text("\(number)")
                 .font(.caption.weight(.bold))
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.inverse)
                 .frame(width: 22, height: 22)
                 .background(settings.accent.color, in: Circle())
             Text(text)

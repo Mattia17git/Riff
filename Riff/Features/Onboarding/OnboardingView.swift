@@ -145,7 +145,7 @@ private struct FeatureRow: View {
         HStack(alignment: .top, spacing: 14) {
             Image(systemName: systemImage)
                 .font(.title3.weight(.semibold))
-                .foregroundStyle(.white)
+                .foregroundStyle(Color.inverse)
                 .frame(width: 44, height: 44)
                 .background(settings.accent.gradient, in: RoundedRectangle(cornerRadius: 13, style: .continuous))
             VStack(alignment: .leading, spacing: 3) {
@@ -202,14 +202,6 @@ private struct AppearanceStep: View {
                     .padding(.top, 20)
                 DeviceCard()
                 ThemeGrid()
-                VStack(alignment: .leading, spacing: 12) {
-                    Text("settings.accent".localized)
-                        .font(.headline)
-                    AccentPicker()
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(18)
-                .surface()
             }
             .padding(.horizontal, 24)
             .padding(.bottom, 24)
@@ -227,7 +219,7 @@ struct DeviceCard: View {
                 .font(.title2.weight(.semibold))
                 .foregroundStyle(settings.accent.color)
                 .frame(width: 44, height: 44)
-                .background(settings.accent.color.opacity(0.15), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
+                .background(Color.primary.opacity(0.08), in: RoundedRectangle(cornerRadius: 13, style: .continuous))
             VStack(alignment: .leading, spacing: 3) {
                 Text("iOS \(SystemInfo.iOSVersion)")
                     .font(.headline)
@@ -331,25 +323,11 @@ private struct ThemePreview: View {
     private var background: some View {
         switch theme {
         case .liquidGlass:
-            LinearGradient(colors: [settings.accent.color, settings.accent.companion, Color(red: 0.3, green: 0.45, blue: 1)], startPoint: .topLeading, endPoint: .bottomTrailing)
-        case .aurora:
-            ZStack {
-                Color(red: 0.06, green: 0.05, blue: 0.13)
-                Circle()
-                    .fill(settings.accent.color)
-                    .frame(width: 90)
-                    .blur(radius: 30)
-                    .offset(x: -40, y: -20)
-                Circle()
-                    .fill(Color(red: 0.3, green: 0.4, blue: 1))
-                    .frame(width: 80)
-                    .blur(radius: 30)
-                    .offset(x: 50, y: 30)
-            }
+            LinearGradient(colors: [Color(white: 0.55), Color(white: 0.2)], startPoint: .topLeading, endPoint: .bottomTrailing)
         case .midnight:
-            Color(red: 0.03, green: 0.03, blue: 0.045)
+            Color.black
         case .daylight:
-            Color(red: 0.965, green: 0.958, blue: 0.948)
+            Color.white
         }
     }
 
@@ -376,16 +354,10 @@ private struct ThemePreview: View {
                     .background(.ultraThinMaterial, in: shape)
                     .overlay(shape.strokeBorder(Color.white.opacity(0.5), lineWidth: 0.8))
             }
-        case .aurora:
-            content
-                .background(.ultraThinMaterial, in: shape)
-                .overlay(shape.strokeBorder(Color.white.opacity(0.1), lineWidth: 0.8))
         case .midnight:
             content.background(Color.white.opacity(0.08), in: shape)
         case .daylight:
-            content
-                .background(Color.white, in: shape)
-                .shadow(color: Color.black.opacity(0.08), radius: 4, y: 2)
+            content.background(Color.black.opacity(0.06), in: shape)
         }
     }
 }

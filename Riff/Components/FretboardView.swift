@@ -111,7 +111,7 @@ struct FretboardView: View {
                 }
                 let label = Text(text)
                     .font(.system(size: text.count > 2 ? 8.5 : 10, weight: .bold, design: .rounded))
-                    .foregroundStyle(isRoot ? Color.white : ink)
+                    .foregroundStyle(isRoot ? Color.inverse : ink)
                 context.draw(label, at: center)
             }
         }

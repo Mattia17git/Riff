@@ -356,7 +356,7 @@ struct SongView: View {
                             .font(.subheadline.weight(.bold))
                             .padding(.horizontal, 14)
                             .padding(.vertical, 9)
-                            .foregroundStyle(isActive ? Color.white : Color.primary)
+                            .foregroundStyle(isActive ? Color.inverse : Color.primary)
                             .background {
                                 Capsule().fill(isActive ? AnyShapeStyle(settings.accent.gradient) : AnyShapeStyle(Color.primary.opacity(0.07)))
                             }

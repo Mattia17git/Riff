@@ -41,7 +41,7 @@ struct RiffLogo: View {
             HStack(spacing: size * 0.052) {
                 ForEach(heights.indices, id: \.self) { index in
                     Capsule()
-                        .fill(Color.white)
+                        .fill(Color.inverse)
                         .frame(width: size * 0.072, height: size * heights[index] * (pulse && animated ? (index % 2 == 0 ? 1.18 : 0.8) : 1))
                 }
             }
@@ -70,7 +70,7 @@ struct ArtworkView: View {
                 .opacity(0.35)
             Image(systemName: "music.note")
                 .font(.title2.weight(.semibold))
-                .foregroundStyle(Color.white.opacity(0.8))
+                .foregroundStyle(Color.primary.opacity(0.5))
             if let url {
                 AsyncImage(url: url, transaction: Transaction(animation: .easeOut(duration: 0.25))) { phase in
                     if let image = phase.image {
@@ -122,7 +122,7 @@ struct Chip: View {
                 .lineLimit(1)
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
-                .foregroundStyle(isSelected ? Color.white : Color.primary)
+                .foregroundStyle(isSelected ? Color.inverse : Color.primary)
                 .background {
                     Capsule().fill(isSelected ? AnyShapeStyle(settings.accent.gradient) : AnyShapeStyle(Color.primary.opacity(0.07)))
                 }

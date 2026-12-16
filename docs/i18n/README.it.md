@@ -30,7 +30,7 @@ Dentro ci sono anche un accordatore e un metronomo.
 - Accordatore pro: rilevamento automatico della corda, 10 accordature, toni di riferimento, diapason da 425 a 455 Hz.
 - Accordi e scale: 10 tipi di accordo per 12 note, tutte le posizioni, la mappa della tastiera e il suono della corda pizzicata.
 - Metronomo preciso al campione, con tap tempo e tempi da 2/4 a 6/8.
-- Liquid Glass su iOS 26, più i temi Aurora, Mezzanotte e Giorno con sei colori.
+- Tema nero o bianco, senza colori, e Liquid Glass su iOS 26.
 - 12 lingue, scelte direttamente dalla schermata di benvenuto.
 - Modalità mancino, nomi delle note in Do Re Mi, diesis o bemolle.
 
@@ -61,7 +61,7 @@ Riff scarica un'anteprima di 30 secondi del brano e la analizza sul tuo iPhone: 
 
 <img src="../assets/themes.svg" width="100%" alt="Temi">
 
-Riff controlla la versione di iOS: su iOS 26 sblocca Liquid Glass, altrimenti puoi scegliere Aurora, Mezzanotte o Giorno.
+Riff è in bianco e nero: scegli il tema nero o quello bianco. Su iOS 26 c'è anche Liquid Glass.
 
 ## Installazione
 

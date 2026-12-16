@@ -90,8 +90,8 @@ Sample-accurate clicks, accented downbeat, 2/4 to 6/8, tap tempo, and it keeps p
 </td>
 <td valign="top">
 
-### Liquid Glass and three more themes
-Riff checks your iOS version: on iOS 26 it unlocks Liquid Glass, everywhere else you get Aurora, Midnight or Daylight, plus six accent colors.
+### Black, white and Liquid Glass
+A monochrome look with no color in the way. Pick black or white, and on iOS 26 Riff also unlocks Liquid Glass.
 
 </td>
 </tr>
@@ -151,10 +151,9 @@ The audio is analyzed on your iPhone and never uploaded.
 
 | Theme | Look | Availability |
 |:--|:--|:--|
-| Liquid Glass | Native glass cards, buttons and tab bar | iOS 26 and later |
-| Aurora | Glowing dark gradients with frosted cards | iOS 17 and later |
-| Midnight | Pure black, high contrast | iOS 17 and later |
-| Daylight | Bright, with soft shadows | iOS 17 and later |
+| Black | Pure black, high contrast | iOS 17 and later |
+| White | Clean white, high contrast | iOS 17 and later |
+| Liquid Glass | Neutral glass cards, buttons and tab bar | iOS 26 and later |
 
 <br>
 

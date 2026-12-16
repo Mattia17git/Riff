@@ -17,11 +17,6 @@ struct SettingsView: View {
                     } label: {
                         LabeledContent("settings.theme".localized, value: settings.theme.title)
                     }
-                    VStack(alignment: .leading, spacing: 12) {
-                        Text("settings.accent".localized)
-                        AccentPicker()
-                    }
-                    .padding(.vertical, 6)
                 }
                 .themedRow()
 

@@ -30,8 +30,6 @@
 
 "theme.liquidGlass" = "Liquid Glass";
 "theme.liquidGlass.subtitle" = "Translúcido y fluido";
-"theme.aurora" = "Aurora";
-"theme.aurora.subtitle" = "Degradados oscuros y luminosos";
 "theme.midnight" = "Medianoche";
 "theme.midnight.subtitle" = "Negro puro, alto contraste";
 "theme.daylight" = "Día";

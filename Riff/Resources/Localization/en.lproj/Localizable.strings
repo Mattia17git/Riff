@@ -30,12 +30,10 @@
 
 "theme.liquidGlass" = "Liquid Glass";
 "theme.liquidGlass.subtitle" = "Translucent and fluid";
-"theme.aurora" = "Aurora";
-"theme.aurora.subtitle" = "Glowing dark gradients";
-"theme.midnight" = "Midnight";
+"theme.midnight" = "Black";
 "theme.midnight.subtitle" = "Pure black, high contrast";
-"theme.daylight" = "Daylight";
-"theme.daylight.subtitle" = "Bright and minimal";
+"theme.daylight" = "White";
+"theme.daylight.subtitle" = "Clean white, high contrast";
 "theme.requires26" = "Requires iOS 26";
 
 "settings.appearance" = "Appearance";

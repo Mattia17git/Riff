@@ -196,7 +196,7 @@ struct MetronomeView: View {
             } label: {
                 Image(systemName: model.isPlaying ? "stop.fill" : "play.fill")
                     .font(.system(size: 40, weight: .bold))
-                    .foregroundStyle(.white)
+                    .foregroundStyle(Color.inverse)
                     .frame(width: 112, height: 112)
                     .background(settings.accent.gradient, in: Circle())
                     .shadow(color: settings.accent.color.opacity(0.45), radius: 20, y: 10)

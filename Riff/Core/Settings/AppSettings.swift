@@ -86,7 +86,7 @@ final class AppSettings {
         language = AppLanguage(rawValue: store.string(forKey: Keys.language) ?? "") ?? .english
         let storedTheme = AppTheme(rawValue: store.string(forKey: Keys.theme) ?? "") ?? AppTheme.preferredDefault
         theme = storedTheme.isSupported ? storedTheme : AppTheme.fallback
-        accent = AccentChoice(rawValue: store.string(forKey: Keys.accent) ?? "") ?? .ember
+        accent = AccentChoice(rawValue: store.string(forKey: Keys.accent) ?? "") ?? .mono
         noteNaming = NoteNaming(rawValue: store.string(forKey: Keys.naming) ?? "") ?? .english
         accidentals = AccidentalPreference(rawValue: store.string(forKey: Keys.accidentals) ?? "") ?? .auto
         leftHanded = store.bool(forKey: Keys.leftHanded)

@@ -297,7 +297,7 @@ struct TunerView: View {
                 model.autoDetect.toggle()
             } label: {
                 Label("tuner.auto".localized, systemImage: model.autoDetect ? "waveform.badge.magnifyingglass" : "hand.tap")
-                    .foregroundStyle(model.autoDetect ? Color.white : Color.primary)
+                    .foregroundStyle(model.autoDetect ? Color.inverse : Color.primary)
                     .font(.subheadline.weight(.semibold))
                     .padding(.horizontal, 16)
                     .padding(.vertical, 11)
@@ -417,12 +417,8 @@ private struct HeadstockView: View {
     private var headstock: some View {
         ZStack {
             HeadstockShape()
-                .fill(LinearGradient(
-                    colors: [Color(red: 0.36, green: 0.23, blue: 0.15), Color(red: 0.18, green: 0.11, blue: 0.07)],
-                    startPoint: .top,
-                    endPoint: .bottom
-                ))
-                .shadow(color: Color.black.opacity(0.25), radius: 12, y: 8)
+                .fill(Color.primary.opacity(0.08))
+                .overlay(HeadstockShape().stroke(Color.primary.opacity(0.15), lineWidth: 1))
             Canvas { context, size in
                 let mirrored = settings.leftHanded
                 for string in 0..<6 {
@@ -433,13 +429,13 @@ private struct HeadstockView: View {
                     line.move(to: nut)
                     line.addLine(to: post)
                     let highlighted = string == active
-                    context.stroke(line, with: .color(highlighted ? settings.accent.color : Color.white.opacity(0.7)), lineWidth: highlighted ? 2.4 : 0.8 + CGFloat(5 - string) * 0.22)
+                    context.stroke(line, with: .color(highlighted ? Color.primary : Color.primary.opacity(0.35)), lineWidth: highlighted ? 2.4 : 0.8 + CGFloat(5 - string) * 0.22)
                     let ring = CGRect(x: post.x - 7, y: post.y - 7, width: 14, height: 14)
-                    context.fill(Path(ellipseIn: ring), with: .color(Color(white: 0.85)))
-                    context.stroke(Path(ellipseIn: ring), with: .color(Color(white: 0.55)), lineWidth: 1)
+                    context.fill(Path(ellipseIn: ring), with: .color(Color.primary.opacity(0.25)))
+                    context.stroke(Path(ellipseIn: ring), with: .color(Color.primary.opacity(0.4)), lineWidth: 1)
                 }
                 let nutBar = CGRect(x: size.width * 0.27, y: size.height - 8, width: size.width * 0.46, height: 6)
-                context.fill(Path(roundedRect: nutBar, cornerRadius: 2), with: .color(Color(white: 0.92)))
+                context.fill(Path(roundedRect: nutBar, cornerRadius: 2), with: .color(Color.primary.opacity(0.6)))
             }
         }
     }
@@ -465,7 +461,7 @@ private struct HeadstockView: View {
                     .fill(isActive ? AnyShapeStyle(settings.accent.gradient) : AnyShapeStyle(Color.primary.opacity(0.08)))
                 Text(tuning.noteName(string: string))
                     .font(.title3.weight(.bold))
-                    .foregroundStyle(isActive ? Color.white : Color.primary)
+                    .foregroundStyle(isActive ? Color.inverse : Color.primary)
             }
             .frame(width: 58, height: 58)
             .overlay(alignment: .topTrailing) {

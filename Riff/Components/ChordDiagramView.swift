@@ -87,7 +87,7 @@ struct ChordDiagramView: View {
             if showFingers {
                 let label = Text("1")
                     .font(.system(size: radius * 1.15, weight: .bold, design: .rounded))
-                    .foregroundStyle(Color.white)
+                    .foregroundStyle(Color.inverse)
                 context.draw(label, at: CGPoint(x: (first + last) / 2, y: y(row: row)))
             }
         }
@@ -107,7 +107,7 @@ struct ChordDiagramView: View {
             if showFingers && finger > 0 {
                 let label = Text("\(finger)")
                     .font(.system(size: radius * 1.15, weight: .bold, design: .rounded))
-                    .foregroundStyle(Color.white)
+                    .foregroundStyle(Color.inverse)
                 context.draw(label, at: center)
             }
         }
