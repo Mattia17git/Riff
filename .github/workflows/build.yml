@@ -1,0 +1,92 @@
+name: Build IPA
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "LICENSE"
+      - ".gitignore"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and release
+    runs-on: macos-26
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Select Xcode
+        uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - name: Install tools
+        run: brew install xcodegen xcbeautify
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Build app
+        env:
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+        run: |
+          set -o pipefail
+          xcodebuild \
+            -project Riff.xcodeproj \
+            -scheme Riff \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination "generic/platform=iOS" \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            SPOTIFY_CLIENT_ID="${SPOTIFY_CLIENT_ID}" \
+            RIFF_REPOSITORY="${{ github.repository }}" \
+            build | xcbeautify
+
+      - name: Package IPA
+        id: package
+        run: |
+          APP="build/Build/Products/Release-iphoneos/Riff.app"
+          VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$APP/Info.plist")
+          IPA="Riff-${VERSION}-${{ github.run_number }}.ipa"
+          mkdir -p Payload
+          cp -R "$APP" Payload/
+          zip -qry "$IPA" Payload
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+          echo "ipa=${IPA}" >> "$GITHUB_OUTPUT"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.package.outputs.ipa }}
+          path: ${{ steps.package.outputs.ipa }}
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.package.outputs.version }}-${{ github.run_number }}
+          name: Riff ${{ steps.package.outputs.version }} (build ${{ github.run_number }})
+          target_commitish: ${{ github.sha }}
+          files: ${{ steps.package.outputs.ipa }}
+          make_latest: true
+          generate_release_notes: true
+          body: |
+            ### Install
+            1. Download **${{ steps.package.outputs.ipa }}** below.
+            2. Sideload it with AltStore, SideStore, Sideloadly or TrollStore.
+            3. Open Riff and follow the welcome screen.
+
+            The IPA is unsigned. Your sideloading tool signs it with your Apple ID.
