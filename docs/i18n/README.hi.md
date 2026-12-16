@@ -74,6 +74,11 @@ Riff ब्लैक एंड व्हाइट है: काली या �
 
 ## Spotify जोड़ें
 
+Riff बिना Spotify के भी चलता है: खोज सार्वजनिक म्यूज़िक कैटलॉग से होती है, और ट्यूनर, कॉर्ड्स व मेट्रोनोम के लिए किसी अकाउंट की ज़रूरत नहीं।
+
+<details>
+<summary>अपनी Spotify Client ID सेट करें</summary>
+
 1. [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) खोलें और Web API चालू करके एक ऐप बनाएँ।
 2. Redirect URI `riff://callback` जोड़ें।
 3. Client ID को Riff में (सेटिंग्स → Spotify) पेस्ट करें या रिपॉज़िटरी secret `SPOTIFY_CLIENT_ID` के रूप में सेव करें।
@@ -82,7 +87,7 @@ Riff ब्लैक एंड व्हाइट है: काली या �
 > [!IMPORTANT]
 > Spotify के Personal प्लान में ऐप के मालिक के पास Spotify Premium होना चाहिए और अधिकतम पाँच यूज़र जोड़े जा सकते हैं। प्लेबैक कंट्रोल के लिए भी Premium चाहिए।
 
-Riff बिना Spotify के भी चलता है: खोज सार्वजनिक म्यूज़िक कैटलॉग से होती है, और ट्यूनर, कॉर्ड्स व मेट्रोनोम के लिए किसी अकाउंट की ज़रूरत नहीं।
+</details>
 
 ## बिल्ड करें
 

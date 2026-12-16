@@ -94,8 +94,6 @@
 "discover.top" = "Tes titres phares";
 "discover.recentlyPlayed" = "Écoutés récemment";
 "discover.liked" = "Titres likés";
-"discover.try" = "Essaie l'un de ceux-ci";
-"discover.try.subtitle" = "Des classiques de la guitare pour commencer";
 "discover.empty.title" = "Aucun résultat";
 "discover.empty.body" = "Essaie un autre titre ou un autre artiste.";
 "discover.error.title" = "Recherche indisponible";
@@ -215,3 +213,16 @@
 "metronome.tap" = "Tap";
 "metronome.start" = "Démarrer";
 "metronome.stop" = "Arrêter";
+
+"onboarding.skip" = "Passer pour l'instant";
+"song.verified" = "Accords vérifiés";
+"song.sheet.title" = "Grille d'accords";
+"song.sheet.subtitle" = "Les accords de chaque partie du morceau.";
+"song.disclaimer.verified" = "Ces accords ont été vérifiés à la main.";
+"sheet.intro" = "Intro";
+"sheet.verse" = "Couplet";
+"sheet.prechorus" = "Pré-refrain";
+"sheet.chorus" = "Refrain";
+"sheet.bridge" = "Pont";
+"discover.try" = "Chansons aux accords vérifiés";
+"discover.try.subtitle" = "Grilles vérifiées à la main";

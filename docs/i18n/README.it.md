@@ -74,6 +74,11 @@ Riff è in bianco e nero: scegli il tema nero o quello bianco. Su iOS 26 c'è an
 
 ## Collegare Spotify
 
+Riff funziona anche senza Spotify: la ricerca usa il catalogo musicale pubblico, mentre accordatore, accordi e metronomo non richiedono account.
+
+<details>
+<summary>Configurare un Client ID Spotify</summary>
+
 1. Apri la [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) e crea un'app con la Web API attiva.
 2. Aggiungi il Redirect URI `riff://callback`.
 3. Incolla il Client ID in Riff (Impostazioni → Spotify) oppure salvalo come secret del repository `SPOTIFY_CLIENT_ID`.
@@ -82,7 +87,7 @@ Riff è in bianco e nero: scegli il tema nero o quello bianco. Su iOS 26 c'è an
 > [!IMPORTANT]
 > Con il piano Personal di Spotify il proprietario dell'app deve avere Spotify Premium e può aggiungere fino a cinque utenti. Anche il controllo della riproduzione richiede Premium.
 
-Riff funziona anche senza Spotify: la ricerca usa il catalogo musicale pubblico, mentre accordatore, accordi e metronomo non richiedono account.
+</details>
 
 ## Compilare
 

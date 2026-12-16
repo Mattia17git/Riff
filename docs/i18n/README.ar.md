@@ -96,6 +96,11 @@ Riff بالأبيض والأسود: اختر السمة السوداء أو ال
 
 ## ربط Spotify
 
+يعمل Riff بدون Spotify أيضًا: البحث يستخدم كتالوج الموسيقى العام، والدوزان والكوردات والمترونوم لا تحتاج إلى أي حساب.
+
+<details>
+<summary>إعداد Spotify Client ID خاص بك</summary>
+
 1. افتح [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) وأنشئ تطبيقًا مع تفعيل Web API.
 2. أضف عنوان Redirect URI التالي: `riff://callback`.
 3. الصق Client ID في Riff (الإعدادات ← Spotify) أو احفظه كـ secret في المستودع باسم `SPOTIFY_CLIENT_ID`.
@@ -104,7 +109,7 @@ Riff بالأبيض والأسود: اختر السمة السوداء أو ال
 > [!IMPORTANT]
 > في خطة Personal من Spotify يحتاج مالك التطبيق إلى Spotify Premium ويمكنه إضافة حتى خمسة مستخدمين. التحكم في التشغيل يتطلب Premium أيضًا.
 
-يعمل Riff بدون Spotify أيضًا: البحث يستخدم كتالوج الموسيقى العام، والدوزان والكوردات والمترونوم لا تحتاج إلى أي حساب.
+</details>
 
 ## البناء
 

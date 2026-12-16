@@ -74,6 +74,11 @@ Riff はモノクロです。ブラックかホワイトのテーマを選べま
 
 ## Spotify と連携
 
+Spotify がなくても Riff は使えます。検索は公開音楽カタログを使い、チューナー、コード、メトロノームにアカウントは不要です。
+
+<details>
+<summary>Spotify Client ID の設定</summary>
+
 1. [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) を開き、Web API を有効にしたアプリを作成します。
 2. Redirect URI に `riff://callback` を追加します。
 3. Client ID を Riff（設定 → Spotify）に貼り付けるか、リポジトリの secret `SPOTIFY_CLIENT_ID` として保存します。
@@ -82,7 +87,7 @@ Riff はモノクロです。ブラックかホワイトのテーマを選べま
 > [!IMPORTANT]
 > Spotify の Personal プランでは、アプリのオーナーに Spotify Premium が必要で、追加できるユーザーは最大5人です。再生の操作にも Premium が必要です。
 
-Spotify がなくても Riff は使えます。検索は公開音楽カタログを使い、チューナー、コード、メトロノームにアカウントは不要です。
+</details>
 
 ## ビルド
 

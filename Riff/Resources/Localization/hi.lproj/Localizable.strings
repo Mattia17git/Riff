@@ -94,8 +94,6 @@
 "discover.top" = "आपके टॉप ट्रैक";
 "discover.recentlyPlayed" = "हाल ही में सुने गए";
 "discover.liked" = "पसंदीदा गाने";
-"discover.try" = "इनमें से कोई आज़माएँ";
-"discover.try.subtitle" = "शुरुआत के लिए गिटार के क्लासिक गाने";
 "discover.empty.title" = "कोई नतीजा नहीं";
 "discover.empty.body" = "कोई दूसरा गाना या कलाकार आज़माएँ।";
 "discover.error.title" = "अभी खोज उपलब्ध नहीं है";
@@ -215,3 +213,16 @@
 "metronome.tap" = "टैप";
 "metronome.start" = "शुरू";
 "metronome.stop" = "रोकें";
+
+"onboarding.skip" = "अभी छोड़ें";
+"song.verified" = "जाँचे हुए कॉर्ड्स";
+"song.sheet.title" = "कॉर्ड शीट";
+"song.sheet.subtitle" = "गाने के हर हिस्से के कॉर्ड्स।";
+"song.disclaimer.verified" = "ये कॉर्ड्स हाथ से जाँचे गए हैं।";
+"sheet.intro" = "इंट्रो";
+"sheet.verse" = "अंतरा";
+"sheet.prechorus" = "प्री-कोरस";
+"sheet.chorus" = "कोरस";
+"sheet.bridge" = "ब्रिज";
+"discover.try" = "जाँचे हुए कॉर्ड्स वाले गाने";
+"discover.try.subtitle" = "हाथ से जाँची गई कॉर्ड शीट";

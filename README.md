@@ -48,8 +48,8 @@ Riff finds the easiest version with a capo, keeps the original key, suggests hal
 </td>
 <td width="50%" valign="top">
 
-### On-device chord detection
-A 30-second preview is analyzed on your iPhone: key, tempo and a timed chord progression that lights up while the preview plays.
+### Verified chords and on-device detection
+Popular songs come with hand-checked chord sheets, split into verse and chorus. For everything else, a 30-second preview is analyzed on your iPhone to find the key, the tempo and a timed chord progression.
 
 </td>
 </tr>
@@ -175,22 +175,23 @@ Every push to `main` builds a fresh IPA with GitHub Actions and publishes it on 
 
 ## Connect Spotify
 
-Spotify asks every app to use its own Client ID. It takes two minutes:
+Spotify is optional. When you open Riff for the first time it asks if you want to connect your account, and you can skip that step. Without Spotify you still get search, chords, capo, tuning, lyrics, the tuner and the metronome. With it you also get your library, playback control and lyrics synced to what you are playing.
+
+<details>
+<summary>Setting up your own Spotify Client ID</summary>
+
+<br>
+
+Spotify only lets an app's owner and up to five added users log in, so to use your own account you need your own Client ID:
 
 1. Open the [Spotify Developer Dashboard](https://developer.spotify.com/dashboard) and create an app with Web API enabled.
-2. Add this Redirect URI:
-   ```
-   riff://callback
-   ```
-3. Copy the Client ID and either:
-   - paste it in Riff under Settings → Spotify → Spotify Client ID, or
-   - save it as a repository secret named `SPOTIFY_CLIENT_ID` so every build ships with it.
+2. Add the Redirect URI `riff://callback`.
+3. Paste the Client ID in Riff under Settings → Spotify → Spotify Client ID, or save it as a repository secret named `SPOTIFY_CLIENT_ID`.
 4. In User Management, add the Spotify accounts that will use the app.
 
-> [!IMPORTANT]
-> Spotify apps on the Personal tier need the app owner to have Spotify Premium and allow up to five extra users. Controlling playback from Riff also needs Premium. Without it, Riff opens the song in the Spotify app instead.
+The app owner needs Spotify Premium. Playback control from Riff also needs Premium.
 
-Riff works without Spotify too: search falls back to the open music catalog, and everything else in the app works without an account.
+</details>
 
 <br>
 

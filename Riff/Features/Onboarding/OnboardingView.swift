@@ -2,6 +2,7 @@ import SwiftUI
 
 struct OnboardingView: View {
     @Environment(AppSettings.self) private var settings
+    @Environment(SpotifyService.self) private var spotify
 
     private let lastStep = 3
 
@@ -58,6 +59,11 @@ struct OnboardingView: View {
         .padding(.top, 8)
     }
 
+    private var footerTitle: String {
+        if settings.onboardingStep < lastStep { return "onboarding.continue".localized }
+        return spotify.isConnected ? "onboarding.start".localized : "onboarding.skip".localized
+    }
+
     private var footer: some View {
         Button {
             Haptics.tap()
@@ -68,7 +74,7 @@ struct OnboardingView: View {
                 settings.hasCompletedOnboarding = true
             }
         } label: {
-            Text(settings.onboardingStep < lastStep ? "onboarding.continue".localized : "onboarding.start".localized)
+            Text(footerTitle)
                 .font(.headline)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 4)
@@ -518,8 +524,5 @@ private struct SpotifyStep: View {
             .padding(.bottom, 24)
         }
         .scrollIndicators(.hidden)
-        .onAppear {
-            showDeveloper = !spotify.hasClientID
-        }
     }
 }

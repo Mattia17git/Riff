@@ -54,6 +54,11 @@ final class SongModel {
     }
 
     private func loadAnalysis() async {
+        if let sheet = SongBook.match(track) {
+            apply(sheet.analysis, preview: nil)
+            previewURL = await CatalogService().previewURL(for: track)
+            return
+        }
         if let cached = Self.cache[track.id] {
             apply(cached.analysis, preview: cached.preview)
             return
@@ -77,9 +82,11 @@ final class SongModel {
         }
     }
 
-    private func apply(_ result: SongAnalysis, preview: URL) {
+    private func apply(_ result: SongAnalysis, preview: URL?) {
         analysis = result
-        previewURL = preview
+        if let preview {
+            previewURL = preview
+        }
         options = Arranger.options(for: result.chords, key: result.key)
         if selectedOptionID == nil || !options.contains(where: { $0.id == selectedOptionID }) {
             selectedOptionID = options.first?.id

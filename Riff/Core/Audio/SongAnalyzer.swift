@@ -15,6 +15,8 @@ struct SongAnalysis {
     let segments: [ChordSegment]
     let chords: [Chord]
     let duration: Double
+    var sections: [ChordSection] = []
+    var isVerified = false
 }
 
 enum AnalysisError: Error {

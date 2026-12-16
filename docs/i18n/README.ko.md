@@ -74,6 +74,11 @@ Riff는 흑백이에요. 블랙 또는 화이트 테마를 고르세요. iOS 26�
 
 ## Spotify 연결
 
+Spotify 없이도 Riff를 쓸 수 있어요. 검색은 공개 음악 카탈로그를 사용하고, 튜너, 코드, 메트로놈은 계정이 필요 없어요.
+
+<details>
+<summary>Spotify Client ID 설정</summary>
+
 1. [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)를 열고 Web API를 켠 앱을 만드세요.
 2. Redirect URI에 `riff://callback`을 추가하세요.
 3. Client ID를 Riff(설정 → Spotify)에 붙여 넣거나 저장소 secret `SPOTIFY_CLIENT_ID`로 저장하세요.
@@ -82,7 +87,7 @@ Riff는 흑백이에요. 블랙 또는 화이트 테마를 고르세요. iOS 26�
 > [!IMPORTANT]
 > Spotify Personal 요금제에서는 앱 소유자에게 Spotify Premium이 필요하고 사용자는 최대 5명까지 추가할 수 있어요. 재생 제어에도 Premium이 필요해요.
 
-Spotify 없이도 Riff를 쓸 수 있어요. 검색은 공개 음악 카탈로그를 사용하고, 튜너, 코드, 메트로놈은 계정이 필요 없어요.
+</details>
 
 ## 빌드
 

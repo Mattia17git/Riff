@@ -190,17 +190,29 @@ struct SongView: View {
         let active = activeSegment(analysis)
         let activeShape = active.map { option.shape(for: $0.chord) }
         return VStack(spacing: 22) {
+            if analysis.isVerified {
+                Label("song.verified".localized, systemImage: "checkmark.seal.fill")
+                    .font(.footnote.weight(.semibold))
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 8)
+                    .surface(cornerRadius: 16)
+            }
             factsGrid(analysis: analysis, option: option)
             waysSection(option: option)
             tuningCard(option: option)
             if option.capo > 0 {
                 capoCard(option: option)
             }
+            if analysis.isVerified {
+                sheetSection(analysis: analysis, option: option)
+            }
             chordsSection(option: option, activeShape: activeShape)
-            progressionSection(analysis: analysis, option: option, active: active)
+            if !analysis.segments.isEmpty {
+                progressionSection(analysis: analysis, option: option, active: active)
+            }
             strumSection(analysis: analysis, option: option)
             scaleSection(analysis: analysis, option: option)
-            Text("song.disclaimer".localized)
+            Text((analysis.isVerified ? "song.disclaimer.verified" : "song.disclaimer").localized)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -369,6 +381,38 @@ struct SongView: View {
             }
             .animation(.smooth(duration: 0.2), value: active)
         }
+        .padding(18)
+        .surface()
+    }
+
+    private func sheetSection(analysis: SongAnalysis, option: PlayingOption) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            SectionHeader(title: "song.sheet.title".localized, subtitle: "song.sheet.subtitle".localized)
+            ForEach(Array(analysis.sections.enumerated()), id: \.offset) { _, section in
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(("sheet." + section.name).localized.uppercased())
+                        .font(.caption.weight(.bold))
+                        .foregroundStyle(.secondary)
+                    FlowLayout(spacing: 8) {
+                        ForEach(Array(section.chords.enumerated()), id: \.offset) { _, chord in
+                            Button {
+                                Haptics.tap()
+                                selectedChord = option.shape(for: chord)
+                            } label: {
+                                Text(option.shape(for: chord).name(preferFlats: flats(for: option)))
+                                    .font(.subheadline.weight(.bold))
+                                    .foregroundStyle(Color.primary)
+                                    .padding(.horizontal, 14)
+                                    .padding(.vertical, 9)
+                                    .background(Color(uiColor: .secondarySystemBackground), in: Capsule())
+                            }
+                            .buttonStyle(PressableStyle())
+                        }
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
         .padding(18)
         .surface()
     }

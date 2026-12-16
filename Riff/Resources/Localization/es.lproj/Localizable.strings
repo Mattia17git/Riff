@@ -94,8 +94,6 @@
 "discover.top" = "Tus canciones top";
 "discover.recentlyPlayed" = "Escuchado recientemente";
 "discover.liked" = "Canciones que te gustan";
-"discover.try" = "Prueba con estas";
-"discover.try.subtitle" = "Clásicos de guitarra para empezar";
 "discover.empty.title" = "Sin resultados";
 "discover.empty.body" = "Prueba con otra canción u otro artista.";
 "discover.error.title" = "La búsqueda no está disponible";
@@ -215,3 +213,16 @@
 "metronome.tap" = "Tap";
 "metronome.start" = "Iniciar";
 "metronome.stop" = "Detener";
+
+"onboarding.skip" = "Omitir por ahora";
+"song.verified" = "Acordes verificados";
+"song.sheet.title" = "Hoja de acordes";
+"song.sheet.subtitle" = "Los acordes de cada parte de la canción.";
+"song.disclaimer.verified" = "Estos acordes se revisaron a mano.";
+"sheet.intro" = "Intro";
+"sheet.verse" = "Estrofa";
+"sheet.prechorus" = "Pre-estribillo";
+"sheet.chorus" = "Estribillo";
+"sheet.bridge" = "Puente";
+"discover.try" = "Canciones con acordes verificados";
+"discover.try.subtitle" = "Hojas de acordes revisadas a mano";

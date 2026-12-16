@@ -94,8 +94,6 @@
 "discover.top" = "Suas mais ouvidas";
 "discover.recentlyPlayed" = "Ouvidas recentemente";
 "discover.liked" = "Músicas curtidas";
-"discover.try" = "Experimente uma destas";
-"discover.try.subtitle" = "Clássicos do violão para começar";
 "discover.empty.title" = "Nenhum resultado";
 "discover.empty.body" = "Tente outra música ou outro artista.";
 "discover.error.title" = "Busca indisponível";
@@ -215,3 +213,16 @@
 "metronome.tap" = "Tap";
 "metronome.start" = "Iniciar";
 "metronome.stop" = "Parar";
+
+"onboarding.skip" = "Pular por enquanto";
+"song.verified" = "Acordes verificados";
+"song.sheet.title" = "Cifra";
+"song.sheet.subtitle" = "Os acordes de cada parte da música.";
+"song.disclaimer.verified" = "Estes acordes foram conferidos à mão.";
+"sheet.intro" = "Intro";
+"sheet.verse" = "Verso";
+"sheet.prechorus" = "Pré-refrão";
+"sheet.chorus" = "Refrão";
+"sheet.bridge" = "Ponte";
+"discover.try" = "Músicas com acordes verificados";
+"discover.try.subtitle" = "Cifras conferidas à mão";

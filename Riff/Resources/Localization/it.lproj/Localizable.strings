@@ -94,8 +94,6 @@
 "discover.top" = "I tuoi brani top";
 "discover.recentlyPlayed" = "Ascoltati di recente";
 "discover.liked" = "Brani che ti piacciono";
-"discover.try" = "Prova uno di questi";
-"discover.try.subtitle" = "Classici per chitarra per iniziare";
 "discover.empty.title" = "Nessun risultato";
 "discover.empty.body" = "Prova un altro brano o artista.";
 "discover.error.title" = "Ricerca non disponibile";
@@ -215,3 +213,16 @@
 "metronome.tap" = "Tap";
 "metronome.start" = "Avvia";
 "metronome.stop" = "Ferma";
+
+"onboarding.skip" = "Salta per ora";
+"song.verified" = "Accordi verificati";
+"song.sheet.title" = "Spartito accordi";
+"song.sheet.subtitle" = "Gli accordi di ogni parte della canzone.";
+"song.disclaimer.verified" = "Questi accordi sono stati controllati a mano.";
+"sheet.intro" = "Intro";
+"sheet.verse" = "Strofa";
+"sheet.prechorus" = "Pre-ritornello";
+"sheet.chorus" = "Ritornello";
+"sheet.bridge" = "Bridge";
+"discover.try" = "Canzoni con accordi verificati";
+"discover.try.subtitle" = "Spartiti controllati a mano";

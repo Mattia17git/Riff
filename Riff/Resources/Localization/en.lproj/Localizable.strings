@@ -94,8 +94,6 @@
 "discover.top" = "Your top tracks";
 "discover.recentlyPlayed" = "Recently played";
 "discover.liked" = "Liked songs";
-"discover.try" = "Try one of these";
-"discover.try.subtitle" = "Guitar classics to get started";
 "discover.empty.title" = "No results";
 "discover.empty.body" = "Try a different song or artist.";
 "discover.error.title" = "Search is unavailable";
@@ -215,3 +213,16 @@
 "metronome.tap" = "Tap";
 "metronome.start" = "Start";
 "metronome.stop" = "Stop";
+
+"onboarding.skip" = "Skip for now";
+"song.verified" = "Verified chords";
+"song.sheet.title" = "Chord sheet";
+"song.sheet.subtitle" = "Chords for each part of the song.";
+"song.disclaimer.verified" = "These chords were checked by hand.";
+"sheet.intro" = "Intro";
+"sheet.verse" = "Verse";
+"sheet.prechorus" = "Pre-chorus";
+"sheet.chorus" = "Chorus";
+"sheet.bridge" = "Bridge";
+"discover.try" = "Songs with verified chords";
+"discover.try.subtitle" = "Hand-checked chord sheets";

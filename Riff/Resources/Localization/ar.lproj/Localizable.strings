@@ -94,8 +94,6 @@
 "discover.top" = "الأكثر استماعًا";
 "discover.recentlyPlayed" = "شُغّلت مؤخرًا";
 "discover.liked" = "الأغاني التي أعجبتك";
-"discover.try" = "جرّب واحدة من هذه";
-"discover.try.subtitle" = "كلاسيكيات الجيتار للبداية";
 "discover.empty.title" = "لا توجد نتائج";
 "discover.empty.body" = "جرّب أغنية أو فنانًا آخر.";
 "discover.error.title" = "البحث غير متاح";
@@ -215,3 +213,16 @@
 "metronome.tap" = "نقر";
 "metronome.start" = "ابدأ";
 "metronome.stop" = "إيقاف";
+
+"onboarding.skip" = "تخطَّ الآن";
+"song.verified" = "كوردات موثّقة";
+"song.sheet.title" = "ورقة الكوردات";
+"song.sheet.subtitle" = "كوردات كل جزء من الأغنية.";
+"song.disclaimer.verified" = "تمت مراجعة هذه الكوردات يدويًا.";
+"sheet.intro" = "المقدمة";
+"sheet.verse" = "المقطع";
+"sheet.prechorus" = "ما قبل اللازمة";
+"sheet.chorus" = "اللازمة";
+"sheet.bridge" = "الجسر";
+"discover.try" = "أغانٍ بكوردات موثّقة";
+"discover.try.subtitle" = "أوراق كوردات مراجعة يدويًا";

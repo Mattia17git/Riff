@@ -61,7 +61,6 @@ struct DiscoverView: View {
     @State private var query = ""
     @State private var path = NavigationPath()
 
-    private let suggestions = ["Wonderwall", "Wish You Were Here", "Let It Be", "Hotel California", "Knockin' on Heaven's Door", "Riptide", "Perfect", "Zombie"]
 
     var body: some View {
         NavigationStack(path: $path) {
@@ -132,9 +131,9 @@ struct DiscoverView: View {
             VStack(alignment: .leading, spacing: 12) {
                 SectionHeader(title: "discover.try".localized, subtitle: "discover.try.subtitle".localized)
                 FlowLayout(spacing: 8) {
-                    ForEach(suggestions, id: \.self) { suggestion in
-                        Chip(title: suggestion, isSelected: false) {
-                            query = suggestion
+                    ForEach(SongBook.sheets) { sheet in
+                        Chip(title: sheet.title, isSelected: false) {
+                            query = sheet.searchQuery
                         }
                     }
                 }

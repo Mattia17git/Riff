@@ -94,8 +94,6 @@
 "discover.top" = "你的热门曲目";
 "discover.recentlyPlayed" = "最近播放";
 "discover.liked" = "喜欢的歌曲";
-"discover.try" = "试试这些";
-"discover.try.subtitle" = "入门吉他经典曲目";
 "discover.empty.title" = "没有结果";
 "discover.empty.body" = "换一首歌或艺人试试。";
 "discover.error.title" = "暂时无法搜索";
@@ -215,3 +213,16 @@
 "metronome.tap" = "点拍";
 "metronome.start" = "开始";
 "metronome.stop" = "停止";
+
+"onboarding.skip" = "暂时跳过";
+"song.verified" = "已核对和弦";
+"song.sheet.title" = "和弦谱";
+"song.sheet.subtitle" = "歌曲每个段落的和弦。";
+"song.disclaimer.verified" = "这些和弦经过人工核对。";
+"sheet.intro" = "前奏";
+"sheet.verse" = "主歌";
+"sheet.prechorus" = "导歌";
+"sheet.chorus" = "副歌";
+"sheet.bridge" = "桥段";
+"discover.try" = "和弦已核对的歌曲";
+"discover.try.subtitle" = "人工核对的和弦谱";

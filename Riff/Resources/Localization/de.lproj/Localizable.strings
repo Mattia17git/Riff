@@ -94,8 +94,6 @@
 "discover.top" = "Deine Top-Titel";
 "discover.recentlyPlayed" = "Zuletzt gehört";
 "discover.liked" = "Lieblingssongs";
-"discover.try" = "Probier einen davon";
-"discover.try.subtitle" = "Gitarrenklassiker für den Einstieg";
 "discover.empty.title" = "Keine Ergebnisse";
 "discover.empty.body" = "Versuche einen anderen Song oder Künstler.";
 "discover.error.title" = "Suche nicht verfügbar";
@@ -215,3 +213,16 @@
 "metronome.tap" = "Tap";
 "metronome.start" = "Start";
 "metronome.stop" = "Stopp";
+
+"onboarding.skip" = "Vorerst überspringen";
+"song.verified" = "Geprüfte Akkorde";
+"song.sheet.title" = "Akkordblatt";
+"song.sheet.subtitle" = "Die Akkorde für jeden Teil des Songs.";
+"song.disclaimer.verified" = "Diese Akkorde wurden von Hand geprüft.";
+"sheet.intro" = "Intro";
+"sheet.verse" = "Strophe";
+"sheet.prechorus" = "Pre-Chorus";
+"sheet.chorus" = "Refrain";
+"sheet.bridge" = "Bridge";
+"discover.try" = "Songs mit geprüften Akkorden";
+"discover.try.subtitle" = "Von Hand geprüfte Akkordblätter";

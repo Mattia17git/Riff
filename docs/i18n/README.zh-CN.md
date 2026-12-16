@@ -74,6 +74,11 @@ Riff 只有黑白两色：选择黑色或白色主题。在 iOS 26 上还可以�
 
 ## 连接 Spotify
 
+没有 Spotify 也能用 Riff：搜索会使用公开音乐目录，调音器、和弦和节拍器无需任何账号。
+
+<details>
+<summary>设置自己的 Spotify Client ID</summary>
+
 1. 打开 [Spotify Developer Dashboard](https://developer.spotify.com/dashboard)，创建一个启用 Web API 的应用。
 2. 添加 Redirect URI `riff://callback`。
 3. 把 Client ID 粘贴到 Riff（设置 → Spotify），或保存为仓库 secret `SPOTIFY_CLIENT_ID`。
@@ -82,7 +87,7 @@ Riff 只有黑白两色：选择黑色或白色主题。在 iOS 26 上还可以�
 > [!IMPORTANT]
 > 在 Spotify 的 Personal 方案中，应用所有者需要 Spotify Premium，最多可添加五位用户。控制播放同样需要 Premium。
 
-没有 Spotify 也能用 Riff：搜索会使用公开音乐目录，调音器、和弦和节拍器无需任何账号。
+</details>
 
 ## 构建
 

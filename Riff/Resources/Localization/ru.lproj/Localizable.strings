@@ -94,8 +94,6 @@
 "discover.top" = "Твои топ-треки";
 "discover.recentlyPlayed" = "Недавно прослушанные";
 "discover.liked" = "Любимые треки";
-"discover.try" = "Попробуй одну из этих";
-"discover.try.subtitle" = "Гитарная классика для начала";
 "discover.empty.title" = "Ничего не найдено";
 "discover.empty.body" = "Попробуй другую песню или исполнителя.";
 "discover.error.title" = "Поиск недоступен";
@@ -215,3 +213,16 @@
 "metronome.tap" = "Тап";
 "metronome.start" = "Старт";
 "metronome.stop" = "Стоп";
+
+"onboarding.skip" = "Пропустить";
+"song.verified" = "Проверенные аккорды";
+"song.sheet.title" = "Аккорды песни";
+"song.sheet.subtitle" = "Аккорды для каждой части песни.";
+"song.disclaimer.verified" = "Эти аккорды проверены вручную.";
+"sheet.intro" = "Вступление";
+"sheet.verse" = "Куплет";
+"sheet.prechorus" = "Предприпев";
+"sheet.chorus" = "Припев";
+"sheet.bridge" = "Бридж";
+"discover.try" = "Песни с проверенными аккордами";
+"discover.try.subtitle" = "Аккорды, проверенные вручную";

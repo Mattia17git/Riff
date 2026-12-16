@@ -94,8 +94,6 @@
 "discover.top" = "よく聴く曲";
 "discover.recentlyPlayed" = "最近再生した曲";
 "discover.liked" = "お気に入りの曲";
-"discover.try" = "こちらを試してみよう";
-"discover.try.subtitle" = "最初に弾きたいギターの名曲";
 "discover.empty.title" = "見つかりませんでした";
 "discover.empty.body" = "別の曲名やアーティストで試してください。";
 "discover.error.title" = "検索できません";
@@ -215,3 +213,16 @@
 "metronome.tap" = "タップ";
 "metronome.start" = "スタート";
 "metronome.stop" = "ストップ";
+
+"onboarding.skip" = "今はスキップ";
+"song.verified" = "確認済みのコード";
+"song.sheet.title" = "コード譜";
+"song.sheet.subtitle" = "曲の各パートのコード。";
+"song.disclaimer.verified" = "このコードは手作業で確認しています。";
+"sheet.intro" = "イントロ";
+"sheet.verse" = "Aメロ";
+"sheet.prechorus" = "Bメロ";
+"sheet.chorus" = "サビ";
+"sheet.bridge" = "ブリッジ";
+"discover.try" = "コード確認済みの曲";
+"discover.try.subtitle" = "手作業で確認したコード譜";

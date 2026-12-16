@@ -94,8 +94,6 @@
 "discover.top" = "많이 들은 곡";
 "discover.recentlyPlayed" = "최근 재생";
 "discover.liked" = "좋아요 표시한 곡";
-"discover.try" = "이런 곡은 어때요";
-"discover.try.subtitle" = "처음 시작하기 좋은 기타 명곡";
 "discover.empty.title" = "결과 없음";
 "discover.empty.body" = "다른 노래나 아티스트로 검색해 보세요.";
 "discover.error.title" = "지금은 검색할 수 없어요";
@@ -215,3 +213,16 @@
 "metronome.tap" = "탭";
 "metronome.start" = "시작";
 "metronome.stop" = "정지";
+
+"onboarding.skip" = "나중에 하기";
+"song.verified" = "검증된 코드";
+"song.sheet.title" = "코드 악보";
+"song.sheet.subtitle" = "곡의 각 부분별 코드예요.";
+"song.disclaimer.verified" = "이 코드는 직접 확인했어요.";
+"sheet.intro" = "인트로";
+"sheet.verse" = "벌스";
+"sheet.prechorus" = "프리코러스";
+"sheet.chorus" = "코러스";
+"sheet.bridge" = "브리지";
+"discover.try" = "코드가 검증된 노래";
+"discover.try.subtitle" = "직접 확인한 코드 악보";
