@@ -283,7 +283,6 @@ private struct TrackCard: View {
         VStack(alignment: .leading, spacing: 8) {
             ArtworkView(url: track.artworkURL, cornerRadius: 18)
                 .frame(width: 148, height: 148)
-                .shadow(color: Color.black.opacity(0.18), radius: 10, y: 6)
             VStack(alignment: .leading, spacing: 2) {
                 Text(track.title)
                     .font(.subheadline.weight(.semibold))

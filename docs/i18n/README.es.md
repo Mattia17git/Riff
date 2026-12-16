@@ -30,7 +30,7 @@ También trae un afinador y un metrónomo.
 - Afinador pro: detección automática de la cuerda, 10 afinaciones, tonos de referencia y calibración de 425 a 455 Hz.
 - Acordes y escalas: 10 tipos de acorde en las 12 notas, todas las posiciones, mapa del mástil y sonido de cuerda pulsada.
 - Metrónomo preciso, con tap tempo y compases de 2/4 a 6/8.
-- Liquid Glass en iOS 26, más los temas Aurora, Medianoche y Día con seis colores.
+- Tema negro o blanco, sin colores, y Liquid Glass en iOS 26.
 - 12 idiomas, elegibles desde la pantalla de bienvenida.
 - Modo zurdo, notas en Do Re Mi, sostenidos o bemoles.
 
@@ -61,7 +61,7 @@ Riff descarga un avance de 30 segundos y lo analiza en tu iPhone: cromagrama con
 
 <img src="../assets/themes.svg" width="100%" alt="Temas">
 
-Riff comprueba tu versión de iOS: en iOS 26 activa Liquid Glass; en las demás puedes elegir Aurora, Medianoche o Día.
+Riff es en blanco y negro: elige el tema negro o el blanco. En iOS 26 también tienes Liquid Glass.
 
 ## Instalación
 

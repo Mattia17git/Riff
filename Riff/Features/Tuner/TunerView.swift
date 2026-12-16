@@ -371,7 +371,6 @@ private struct TunerGauge: View {
                     .frame(width: 5, height: radius - 4)
                     .rotationEffect(.degrees(angle), anchor: .bottom)
                     .position(x: center.x, y: center.y - (radius - 4) / 2)
-                    .shadow(color: needleColor.opacity(0.5), radius: 8)
                 Circle()
                     .fill(needleColor)
                     .frame(width: 18, height: 18)
@@ -458,7 +457,7 @@ private struct HeadstockView: View {
         } label: {
             ZStack {
                 Circle()
-                    .fill(isActive ? AnyShapeStyle(settings.accent.gradient) : AnyShapeStyle(Color.primary.opacity(0.08)))
+                    .fill(isActive ? AnyShapeStyle(settings.accent.gradient) : AnyShapeStyle(Color(uiColor: .secondarySystemBackground)))
                 Text(tuning.noteName(string: string))
                     .font(.title3.weight(.bold))
                     .foregroundStyle(isActive ? Color.inverse : Color.primary)

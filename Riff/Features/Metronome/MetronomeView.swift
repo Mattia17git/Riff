@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 import Observation
 
 @MainActor
@@ -110,7 +111,6 @@ struct MetronomeView: View {
                     .fill(isCurrent ? AnyShapeStyle(settings.accent.gradient) : AnyShapeStyle(Color.primary.opacity(0.1)))
                     .frame(width: beat == 0 ? 30 : 22, height: beat == 0 ? 30 : 22)
                     .scaleEffect(isCurrent ? 1.25 : 1)
-                    .shadow(color: isCurrent ? settings.accent.color.opacity(0.6) : Color.clear, radius: 12)
                     .animation(.spring(duration: 0.18), value: model.currentBeat)
             }
         }
@@ -165,7 +165,7 @@ struct MetronomeView: View {
                 .font(.headline.weight(.bold))
                 .foregroundStyle(Color.primary)
                 .frame(width: 44, height: 44)
-                .background(Color.primary.opacity(0.08), in: Circle())
+                .background(Color(uiColor: .secondarySystemBackground), in: Circle())
         }
         .buttonStyle(PressableStyle())
     }
@@ -199,7 +199,6 @@ struct MetronomeView: View {
                     .foregroundStyle(Color.inverse)
                     .frame(width: 112, height: 112)
                     .background(settings.accent.gradient, in: Circle())
-                    .shadow(color: settings.accent.color.opacity(0.45), radius: 20, y: 10)
             }
             .buttonStyle(PressableStyle())
             .accessibilityLabel(model.isPlaying ? "metronome.stop".localized : "metronome.start".localized)

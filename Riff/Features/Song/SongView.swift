@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 private enum SongSection: String, CaseIterable, Identifiable {
     case play
@@ -95,7 +96,6 @@ struct SongView: View {
         VStack(spacing: 16) {
             ArtworkView(url: track.artworkURL, cornerRadius: 28)
                 .frame(width: 228, height: 228)
-                .shadow(color: settings.accent.color.opacity(0.35), radius: 30, x: 0, y: 16)
                 .padding(.top, 8)
 
             VStack(spacing: 4) {
@@ -132,6 +132,7 @@ struct SongView: View {
                             .padding(.vertical, 3)
                     }
                     .secondaryButton()
+                    .fixedSize()
                 }
             }
 
@@ -269,8 +270,10 @@ struct SongView: View {
                     settings.selectedTab = .tuner
                 } label: {
                     Label("song.tuning.open".localized, systemImage: "tuningfork")
+                        .lineLimit(1)
                 }
                 .secondaryButton()
+                .fixedSize()
             }
             HStack(spacing: 8) {
                 ForEach(0..<6, id: \.self) { string in
@@ -358,9 +361,8 @@ struct SongView: View {
                             .padding(.vertical, 9)
                             .foregroundStyle(isActive ? Color.inverse : Color.primary)
                             .background {
-                                Capsule().fill(isActive ? AnyShapeStyle(settings.accent.gradient) : AnyShapeStyle(Color.primary.opacity(0.07)))
+                                Capsule().fill(isActive ? AnyShapeStyle(Color.primary) : AnyShapeStyle(Color(uiColor: .secondarySystemBackground)))
                             }
-                            .scaleEffect(isActive ? 1.08 : 1)
                     }
                     .buttonStyle(PressableStyle())
                 }

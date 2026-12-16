@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct PickShape: Shape {
     func path(in rect: CGRect) -> Path {
@@ -32,10 +33,6 @@ struct RiffLogo: View {
 
     var body: some View {
         ZStack {
-            PickShape()
-                .fill(settings.accent.color.opacity(0.55))
-                .blur(radius: size * 0.22)
-                .offset(y: size * 0.06)
             PickShape()
                 .fill(settings.accent.gradient)
             HStack(spacing: size * 0.052) {
@@ -124,7 +121,7 @@ struct Chip: View {
                 .padding(.vertical, 8)
                 .foregroundStyle(isSelected ? Color.inverse : Color.primary)
                 .background {
-                    Capsule().fill(isSelected ? AnyShapeStyle(settings.accent.gradient) : AnyShapeStyle(Color.primary.opacity(0.07)))
+                    Capsule().fill(isSelected ? AnyShapeStyle(Color.primary) : AnyShapeStyle(Color(uiColor: .secondarySystemBackground)))
                 }
         }
         .buttonStyle(PressableStyle())

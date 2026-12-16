@@ -30,7 +30,7 @@ Il y a aussi un accordeur et un métronome.
 - Accordeur pro : détection automatique de la corde, 10 accordages, sons de référence, diapason de 425 à 455 Hz.
 - Accords et gammes : 10 types d'accords sur 12 notes, toutes les positions, la carte du manche et un son de corde pincée.
 - Métronome précis, avec tap tempo et mesures de 2/4 à 6/8.
-- Liquid Glass sur iOS 26, plus les thèmes Aurore, Minuit et Jour avec six couleurs.
+- Thème noir ou blanc, sans couleurs, et Liquid Glass sur iOS 26.
 - 12 langues, à choisir dès l'écran d'accueil.
 - Mode gaucher, notes en Do Ré Mi, dièses ou bémols.
 
@@ -61,7 +61,7 @@ Riff récupère un extrait de 30 secondes et l'analyse sur ton iPhone : chromagr
 
 <img src="../assets/themes.svg" width="100%" alt="Thèmes">
 
-Riff vérifie ta version d'iOS : sur iOS 26, il débloque Liquid Glass, sinon tu peux choisir Aurore, Minuit ou Jour.
+Riff est en noir et blanc : choisis le thème noir ou le thème blanc. Sur iOS 26, il y a aussi Liquid Glass.
 
 ## Installation
 

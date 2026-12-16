@@ -30,7 +30,7 @@ Ein Stimmgerät und ein Metronom sind auch dabei.
 - Profi-Stimmgerät: automatische Saitenerkennung, 10 Stimmungen, Referenztöne, Kammerton von 425 bis 455 Hz.
 - Akkorde und Skalen: 10 Akkordtypen auf 12 Grundtönen, alle Griffe, eine Griffbrett-Karte und gezupfter Saitenklang.
 - Metronom mit Tap-Tempo und Taktarten von 2/4 bis 6/8.
-- Liquid Glass ab iOS 26, dazu die Themes Aurora, Mitternacht und Tageslicht mit sechs Farben.
+- Schwarzes oder weißes Theme ohne Farben, dazu Liquid Glass ab iOS 26.
 - 12 Sprachen, direkt auf dem Willkommensbildschirm wählbar.
 - Linkshänder-Modus, Notennamen als Do Re Mi, Kreuze oder Bs.
 
@@ -61,7 +61,7 @@ Riff lädt eine 30-Sekunden-Hörprobe und analysiert sie auf deinem iPhone: Chro
 
 <img src="../assets/themes.svg" width="100%" alt="Themes">
 
-Riff prüft deine iOS-Version: Ab iOS 26 wird Liquid Glass freigeschaltet, sonst stehen Aurora, Mitternacht und Tageslicht zur Wahl.
+Riff ist schwarz-weiß: Wähle das schwarze oder das weiße Theme. Ab iOS 26 gibt es zusätzlich Liquid Glass.
 
 ## Installation
 

@@ -82,15 +82,15 @@ struct SurfaceModifier: ViewModifier {
                     content.glassEffect(Glass.regular, in: shape)
                 }
             } else {
-                content.background(Color.primary.opacity(0.05), in: shape)
+                content.background(Color(uiColor: .secondarySystemBackground), in: shape)
             }
         case .midnight:
             content
-                .background(Color.white.opacity(0.06), in: shape)
+                .background(Color(white: 0.08), in: shape)
                 .overlay(shape.strokeBorder(Color.white.opacity(0.09), lineWidth: 1))
         case .daylight:
             content
-                .background(Color.black.opacity(0.035), in: shape)
+                .background(Color(white: 0.96), in: shape)
                 .overlay(shape.strokeBorder(Color.black.opacity(0.07), lineWidth: 1))
         }
     }
@@ -139,7 +139,6 @@ struct FilledButtonStyle: ButtonStyle {
             .padding(.vertical, 14)
             .background(Color.primary, in: Capsule())
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
-            .opacity(configuration.isPressed ? 0.85 : 1)
             .animation(.spring(duration: 0.25), value: configuration.isPressed)
     }
 }
@@ -153,7 +152,8 @@ struct SoftButtonStyle: ButtonStyle {
             .foregroundStyle(tint)
             .padding(.horizontal, 16)
             .padding(.vertical, 11)
-            .background(Color.primary.opacity(configuration.isPressed ? 0.14 : 0.07), in: Capsule())
+            .background(Color(uiColor: configuration.isPressed ? .tertiarySystemBackground : .secondarySystemBackground), in: Capsule())
+            .overlay(Capsule().strokeBorder(Color.primary.opacity(0.12), lineWidth: 1))
             .scaleEffect(configuration.isPressed ? 0.97 : 1)
             .animation(.spring(duration: 0.25), value: configuration.isPressed)
     }
@@ -177,9 +177,9 @@ struct ThemedListRowModifier: ViewModifier {
         case .liquidGlass:
             content
         case .midnight:
-            content.listRowBackground(Color.white.opacity(0.06))
+            content.listRowBackground(Color(white: 0.08))
         case .daylight:
-            content.listRowBackground(Color.black.opacity(0.035))
+            content.listRowBackground(Color(white: 0.96))
         }
     }
 }
