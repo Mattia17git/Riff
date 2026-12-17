@@ -93,6 +93,19 @@ def encoded(url):
     return urllib.parse.quote(url, safe="")
 
 
+for screen in ["welcome", "discover", "song", "tuner", "chords", "lyrics"]:
+    source_file = pathlib.Path(f"docs/assets/screen-{screen}.svg")
+    if source_file.exists():
+        shutil.copy(source_file, site / f"screen-{screen}.svg")
+
+icons = {
+    "install": '<path d="M12 3v12m0 0l-5-5m5 5l5-5M5 21h14" />',
+    "altstore": '<path d="M12 3l9 16H3z" />',
+    "sidestore": '<rect x="4" y="4" width="16" height="16" rx="4" /><path d="M9 12h6" />',
+    "trollstore": '<circle cx="12" cy="12" r="8" /><path d="M9 12l2 2 4-4" />',
+    "download": '<path d="M12 4v10m0 0l-4-4m4 4l4-4M6 20h12" />',
+}
+
 buttons = []
 if signed_name:
     shutil.copy(dist / signed_name, site / "Riff-signed.ipa")
@@ -104,37 +117,54 @@ if signed_name:
                     {"kind": "display-image", "url": icon_url},
                     {"kind": "full-size-image", "url": icon_url},
                 ],
-                "metadata": {
-                    "bundle-identifier": bundle,
-                    "bundle-version": version,
-                    "kind": "software",
-                    "title": "Riff",
-                },
+                "metadata": {"bundle-identifier": bundle, "bundle-version": version, "kind": "software", "title": "Riff"},
             }
         ]
     }
     with open(site / "manifest.plist", "wb") as handle:
         plistlib.dump(manifest, handle)
-    buttons.append((
-        "Install",
-        "itms-services://?action=download-manifest&url=" + encoded(base + "manifest.plist"),
-        "Installs straight away. Works on devices registered for this build.",
-        True,
-    ))
+    buttons.append(("Install", "itms-services://?action=download-manifest&url=" + encoded(base + "manifest.plist"), "Native iOS install", "install"))
 
 buttons += [
-    ("Add to AltStore", "altstore://source?url=" + encoded(base + "apps.json"), "Installs Riff and shows every new version in AltStore.", not signed_name),
-    ("Add to SideStore", "sidestore://source?url=" + encoded(base + "apps.json"), "Same as AltStore, without a computer after the first setup.", False),
-    ("Install with TrollStore", "apple-magnifier://install?url=" + encoded(ipa_url), "One tap on devices that have TrollStore.", False),
-    ("Download IPA", ipa_url, "For Sideloadly or any other tool.", False),
+    ("AltStore", "altstore://source?url=" + encoded(base + "apps.json"), "Adds the source, updates included", "altstore"),
+    ("SideStore", "sidestore://source?url=" + encoded(base + "apps.json"), "Adds the source, updates included", "sidestore"),
+    ("TrollStore", "apple-magnifier://install?url=" + encoded(ipa_url), "Permanent install in one tap", "trollstore"),
+    ("Download IPA", ipa_url, "For Sideloadly or any other tool", "download"),
 ]
 
-rows = "\n".join(
-    f"""      <a class="button{' primary' if primary else ''}" href="{html.escape(link)}">
-        <span class="label">{html.escape(label)}</span>
-        <span class="hint">{html.escape(hint)}</span>
-      </a>"""
-    for label, link, hint, primary in buttons
+logos = {
+    "altstore": "https://github.com/altstoreio.png?size=120",
+    "sidestore": "https://github.com/SideStore.png?size=120",
+    "trollstore": "https://raw.githubusercontent.com/opa334/TrollStore/main/TrollStore/Resources/AppIcon60x60@2x.png",
+}
+
+
+def button(label, link, hint, icon, primary):
+    if icon in logos:
+        art = f'<img class="logo" src="{logos[icon]}" alt="" loading="lazy">'
+    else:
+        art = f'<svg viewBox="0 0 24 24" aria-hidden="true">{icons[icon]}</svg>'
+    return f"""        <a class="btn{' primary' if primary else ''}" href="{html.escape(link)}">
+          {art}
+          <span><b>{html.escape(label)}</b><small>{html.escape(hint)}</small></span>
+          <i>›</i>
+        </a>"""
+
+rows = "\n".join(button(label, link, hint, icon, index == 0) for index, (label, link, hint, icon) in enumerate(buttons))
+shots = "\n".join(
+    f'        <img src="screen-{screen}.svg" alt="{screen}" loading="lazy">'
+    for screen in ["song", "tuner", "chords", "discover", "lyrics", "welcome"]
+    if (site / f"screen-{screen}.svg").exists()
+)
+features = [
+    ("Chords for any song", "Key, tempo and chords, read on your iPhone from a short preview."),
+    ("Capo and tuning", "Which fret, which strings, and the easiest way to play it."),
+    ("Tuner", "Auto string detection, 10 tunings and reference tones."),
+    ("Synced lyrics", "Lyrics follow your Spotify playback line by line."),
+]
+feature_rows = "\n".join(
+    f"""        <div class="feature"><b>{html.escape(title)}</b><span>{html.escape(text)}</span></div>"""
+    for title, text in features
 )
 
 page = f"""<!DOCTYPE html>
@@ -143,32 +173,115 @@ page = f"""<!DOCTYPE html>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
-  <title>Install Riff</title>
+  <meta name="theme-color" content="#000000">
+  <title>Riff for iPhone</title>
+  <meta name="description" content="Every song, ready to play.">
+  <meta property="og:title" content="Riff">
+  <meta property="og:description" content="Every song, ready to play.">
+  <meta property="og:image" content="{html.escape(icon_url)}">
   <link rel="apple-touch-icon" href="icon.png">
   <link rel="icon" href="icon.png">
   <style>
-    * {{ box-sizing: border-box; }}
-    body {{ margin: 0; min-height: 100vh; background: #000; color: #fff; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif; display: flex; justify-content: center; }}
-    main {{ width: 100%; max-width: 440px; padding: 56px 20px 40px; }}
-    .icon {{ width: 112px; height: 112px; border-radius: 26px; display: block; margin: 0 auto 20px; }}
-    h1 {{ font-size: 40px; font-weight: 800; text-align: center; margin: 0; letter-spacing: -1px; }}
-    .version {{ text-align: center; color: #8e8e93; margin: 6px 0 32px; font-size: 15px; }}
-    .button {{ display: block; text-decoration: none; color: #fff; background: #1c1c1e; border: 1px solid #2c2c2e; border-radius: 18px; padding: 16px 18px; margin-bottom: 12px; }}
-    .button.primary {{ background: #fff; color: #000; border-color: #fff; }}
-    .label {{ display: block; font-size: 17px; font-weight: 700; }}
-    .hint {{ display: block; font-size: 13px; margin-top: 4px; color: #8e8e93; }}
-    .primary .hint {{ color: #3a3a3c; }}
-    .notes {{ color: #8e8e93; font-size: 13px; line-height: 1.5; margin-top: 28px; text-align: center; }}
-    .notes a {{ color: #fff; }}
+    * {{ box-sizing: border-box; margin: 0; }}
+    html {{ background: #000; overflow-x: hidden; }}
+    body {{ color: #f5f5f7; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif; -webkit-font-smoothing: antialiased; }}
+    main {{ max-width: 520px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 48px) 20px 48px; }}
+    .hero {{ text-align: center; position: relative; }}
+    .hero::before {{ content: ""; position: absolute; left: 50%; top: -40px; width: 320px; height: 320px; transform: translateX(-50%); background: radial-gradient(circle, rgba(255,255,255,0.10), transparent 65%); pointer-events: none; }}
+    .icon {{ position: relative; width: 120px; height: 120px; border-radius: 28px; box-shadow: 0 0 0 1px rgba(255,255,255,0.12), 0 20px 50px rgba(0,0,0,0.6); }}
+    h1 {{ font-size: 56px; font-weight: 800; letter-spacing: -2px; margin-top: 22px; }}
+    .tagline {{ font-size: 21px; color: #a1a1a6; margin-top: 6px; }}
+    .meta {{ display: inline-flex; gap: 8px; margin-top: 18px; flex-wrap: wrap; justify-content: center; }}
+    .pill {{ font-size: 13px; font-weight: 600; color: #d1d1d6; border: 1px solid #2c2c2e; border-radius: 999px; padding: 6px 12px; }}
+    .shots {{ display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; margin: 40px -20px 0; padding: 0 20px 8px; scrollbar-width: none; }}
+    .shots::-webkit-scrollbar {{ display: none; }}
+    .shots img {{ width: 200px; flex: none; scroll-snap-align: center; border-radius: 30px; }}
+    h2 {{ font-size: 13px; font-weight: 700; color: #8e8e93; text-transform: uppercase; letter-spacing: 1.2px; margin: 44px 4px 14px; }}
+    .btn {{ display: flex; align-items: center; gap: 14px; text-decoration: none; color: inherit; background: #111; border: 1px solid #242426; border-radius: 20px; padding: 16px; margin-bottom: 10px; transition: transform .15s ease, background .15s ease; }}
+    .btn:active {{ transform: scale(.98); background: #1a1a1a; }}
+    .btn svg {{ width: 40px; height: 40px; padding: 9px; border-radius: 12px; background: #1f1f21; fill: none; stroke: #fff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }}
+    .btn .logo {{ width: 40px; height: 40px; border-radius: 10px; flex: none; object-fit: cover; box-shadow: 0 0 0 1px rgba(255,255,255,0.08); }}
+    .btn span {{ flex: 1; display: flex; flex-direction: column; }}
+    .btn b {{ font-size: 17px; }}
+    .btn small {{ font-size: 13px; color: #8e8e93; margin-top: 2px; }}
+    .btn i {{ font-style: normal; font-size: 26px; color: #48484a; }}
+    .btn.primary {{ background: #f5f5f7; color: #000; border-color: #f5f5f7; }}
+    .btn.primary svg {{ background: #000; stroke: #fff; }}
+    .btn.primary small {{ color: #48484a; }}
+    .btn.primary i {{ color: #8e8e93; }}
+    .features {{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }}
+    .feature {{ background: #111; border: 1px solid #242426; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }}
+    .feature b {{ font-size: 15px; }}
+    .feature span {{ font-size: 13px; color: #8e8e93; line-height: 1.4; }}
+    .steps {{ counter-reset: step; display: grid; gap: 10px; }}
+    .step {{ display: flex; gap: 14px; align-items: flex-start; font-size: 15px; color: #d1d1d6; line-height: 1.45; }}
+    .step::before {{ counter-increment: step; content: counter(step); flex: none; width: 28px; height: 28px; border-radius: 50%; background: #f5f5f7; color: #000; font-weight: 800; font-size: 14px; display: grid; place-items: center; }}
+    footer {{ text-align: center; color: #636366; font-size: 13px; margin-top: 48px; line-height: 1.6; }}
+    footer a {{ color: #d1d1d6; text-decoration: none; border-bottom: 1px solid #3a3a3c; }}
+    .desktop-note {{ display: none; }}
+    @media (min-width: 960px) {{
+      main {{ max-width: 1180px; padding: 72px 48px; display: grid; grid-template-columns: 440px 1fr; column-gap: 72px; align-items: start; }}
+      .left {{ position: sticky; top: 48px; }}
+      .hero {{ text-align: left; }}
+      .hero::before {{ left: 60px; }}
+      .meta {{ justify-content: flex-start; }}
+      .desktop-note {{ display: flex; gap: 12px; align-items: center; background: #111; border: 1px solid #242426; border-radius: 16px; padding: 14px 16px; margin-top: 28px; font-size: 14px; color: #a1a1a6; }}
+      .desktop-note svg {{ width: 22px; height: 22px; flex: none; fill: none; stroke: #f5f5f7; stroke-width: 1.8; }}
+      .right {{ grid-row: 1 / span 2; grid-column: 2; }}
+      .shots {{ display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; overflow: visible; margin: 0; padding: 0; }}
+      .shots img {{ width: 100%; }}
+      .features {{ grid-template-columns: repeat(4, 1fr); }}
+      footer {{ grid-column: 1 / span 2; }}
+      .btn:hover {{ background: #1a1a1a; }}
+      .btn.primary:hover {{ background: #fff; }}
+    }}
   </style>
 </head>
 <body>
   <main>
-    <img class="icon" src="icon.png" alt="Riff">
-    <h1>Riff</h1>
-    <p class="version">Version {html.escape(version)} · build {html.escape(build)} · iOS {html.escape(minimum)} or later</p>
+    <div class="left">
+    <section class="hero">
+      <img class="icon" src="icon.png" alt="Riff">
+      <h1>Riff</h1>
+      <p class="tagline">Every song, ready to play.</p>
+      <div class="meta">
+        <span class="pill">Version {html.escape(version)}</span>
+        <span class="pill">Build {html.escape(build)}</span>
+        <span class="pill">iOS {html.escape(minimum)}+</span>
+      </div>
+    </section>
+
+    <div class="desktop-note">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5" /><path d="M11 18h2" /></svg>
+      <span>Open this page in Safari on your iPhone to install Riff.</span>
+    </div>
+
+    <h2>Install</h2>
 {rows}
-    <p class="notes">Open this page on your iPhone. AltStore and SideStore check this page for new versions, so updates show up on their own.<br><a href="https://github.com/{html.escape(repository)}">Source code</a></p>
+
+    <h2>How to install</h2>
+    <div class="steps">
+      <div class="step">Open this page in Safari on your iPhone.</div>
+      <div class="step">Pick the store you already use. AltStore and SideStore keep Riff updated for you.</div>
+      <div class="step">Open Riff and follow the welcome screen.</div>
+    </div>
+    </div>
+
+    <div class="right">
+    <div class="shots">
+{shots}
+    </div>
+
+    <h2>What it does</h2>
+    <div class="features">
+{feature_rows}
+    </div>
+    </div>
+
+    <footer>
+      {html.escape(summary)}<br>
+      <a href="https://github.com/{html.escape(repository)}">Source code</a> · <a href="https://github.com/{html.escape(repository)}/releases">All releases</a>
+    </footer>
   </main>
 </body>
 </html>
