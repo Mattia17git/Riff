@@ -5,6 +5,7 @@ struct RiffApp: App {
     @State private var settings = AppSettings()
     @State private var spotify = SpotifyService()
     @State private var library = LibraryStore()
+    @State private var updates = UpdateService()
 
     var body: some Scene {
         WindowGroup {
@@ -12,6 +13,7 @@ struct RiffApp: App {
                 .environment(settings)
                 .environment(spotify)
                 .environment(library)
+                .environment(updates)
         }
     }
 }
@@ -40,9 +42,11 @@ struct RootView: View {
 
 struct MainTabView: View {
     @Environment(AppSettings.self) private var settings
+    @Environment(UpdateService.self) private var updates
 
     var body: some View {
         @Bindable var settings = settings
+        @Bindable var updates = updates
         TabView(selection: $settings.selectedTab) {
             DiscoverView()
                 .tabItem { Label("tab.discover".localized, systemImage: "music.note.list") }
@@ -61,6 +65,12 @@ struct MainTabView: View {
                 .tag(AppTab.settings)
         }
         .modifier(TabBarBehavior())
+        .sheet(item: $updates.presented) { release in
+            UpdateSheet(release: release)
+        }
+        .task {
+            await updates.checkOnLaunch()
+        }
     }
 }
 

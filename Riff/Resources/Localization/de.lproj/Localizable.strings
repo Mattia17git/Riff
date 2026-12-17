@@ -226,3 +226,19 @@
 "sheet.bridge" = "Bridge";
 "discover.try" = "Songs mit geprüften Akkorden";
 "discover.try.subtitle" = "Von Hand geprüfte Akkordblätter";
+
+"way.recorded" = "Wie auf der Aufnahme";
+"song.chords.soundsAs" = "Klingt wie %@";
+"settings.updates" = "Updates";
+"update.auto" = "Automatisch nach Updates suchen";
+"update.check" = "Nach Updates suchen";
+"update.upToDate" = "Aktuell";
+"update.failed" = "Prüfung fehlgeschlagen";
+"update.availableShort" = "Version %@ verfügbar";
+"update.title" = "Update verfügbar";
+"update.body" = "Riff %@ (Build %d) kann installiert werden.";
+"update.whatsNew" = "Neu in dieser Version";
+"update.direct" = "Jetzt installieren";
+"update.with" = "Mit %@ aktualisieren";
+"update.page" = "Downloadseite öffnen";
+"update.later" = "Später";

@@ -226,3 +226,19 @@
 "sheet.bridge" = "الجسر";
 "discover.try" = "أغانٍ بكوردات موثّقة";
 "discover.try.subtitle" = "أوراق كوردات مراجعة يدويًا";
+
+"way.recorded" = "كما في التسجيل";
+"song.chords.soundsAs" = "يُسمع كـ %@";
+"settings.updates" = "التحديثات";
+"update.auto" = "التحقق تلقائيًا من التحديثات";
+"update.check" = "التحقق من التحديثات";
+"update.upToDate" = "محدّث";
+"update.failed" = "تعذّر التحقق";
+"update.availableShort" = "الإصدار %@ متاح";
+"update.title" = "يتوفر تحديث";
+"update.body" = "Riff %@ (البناء %d) جاهز للتثبيت.";
+"update.whatsNew" = "الجديد";
+"update.direct" = "التثبيت الآن";
+"update.with" = "التحديث عبر %@";
+"update.page" = "فتح صفحة التنزيل";
+"update.later" = "ليس الآن";

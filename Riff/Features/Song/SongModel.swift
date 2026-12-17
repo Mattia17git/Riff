@@ -87,7 +87,7 @@ final class SongModel {
         if let preview {
             previewURL = preview
         }
-        options = Arranger.options(for: result.chords, key: result.key)
+        options = Arranger.options(for: result.chords, key: result.key, preferredCapo: result.capo)
         if selectedOptionID == nil || !options.contains(where: { $0.id == selectedOptionID }) {
             selectedOptionID = options.first?.id
         }

@@ -47,6 +47,12 @@ enum TextMatching {
         return value.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
+    static func words(_ text: String) -> String {
+        let folded = text.folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en"))
+        let mapped = folded.unicodeScalars.map { CharacterSet.alphanumerics.contains($0) ? Character($0) : " " }
+        return " " + String(mapped).split(separator: " ").joined(separator: " ") + " "
+    }
+
     static func normalize(_ text: String) -> String {
         let folded = cleanTitle(text).folding(options: [.caseInsensitive, .diacriticInsensitive], locale: Locale(identifier: "en"))
         let mapped = folded.unicodeScalars.map { CharacterSet.alphanumerics.contains($0) ? Character($0) : " " }
@@ -85,32 +91,53 @@ struct CatalogService {
         try await items(for: term, limit: limit).compactMap(track(from:))
     }
 
+    private static let alternateVersions = [
+        "karaoke", "instrumental", "tribute", "cover", "covers", "originally performed", "made famous",
+        "in the style of", "lullaby", "8 bit", "piano version", "backing track", "remix", "live",
+        "acoustic", "sped up", "slowed", "nightcore", "workout", "cover version"
+    ]
+
     func previewURL(for track: Track) async -> URL? {
         if let previewURL = track.previewURL { return previewURL }
         let query = "\(track.primaryArtist) \(TextMatching.cleanTitle(track.title))"
-        guard let results = try? await items(for: query, limit: 15) else { return nil }
+        guard let results = try? await items(for: query, limit: 25) else { return nil }
         let title = TextMatching.normalize(track.title)
         let artist = TextMatching.normalize(track.primaryArtist)
+        let wanted = TextMatching.words("\(track.title) \(track.album)")
         var best: (score: Double, url: URL)?
         for item in results {
             guard let preview = item.previewUrl.flatMap(URL.init(string:)) else { continue }
+            let described = TextMatching.words([item.trackName, item.collectionName, item.artistName].compactMap { $0 }.joined(separator: " "))
+            let isAlternate = Self.alternateVersions.contains { marker in
+                described.contains(" \(marker) ") && !wanted.contains(" \(marker) ")
+            }
+            guard !isAlternate else { continue }
             let itemTitle = TextMatching.normalize(item.trackName ?? "")
             let itemArtist = TextMatching.normalize(item.artistName ?? "")
             var score = 0.0
             if itemTitle == title {
                 score += 3
             } else if !itemTitle.isEmpty && (itemTitle.contains(title) || title.contains(itemTitle)) {
-                score += 2
+                score += 1.5
+            } else {
+                continue
             }
             if itemArtist == artist {
-                score += 2
+                score += 3
             } else if !itemArtist.isEmpty && (itemArtist.contains(artist) || artist.contains(itemArtist)) {
-                score += 1
+                score += 2
+            } else {
+                continue
             }
-            if let millis = item.trackTimeMillis, track.durationMs > 0, abs(millis - track.durationMs) < 4000 {
-                score += 1
+            if let millis = item.trackTimeMillis, track.durationMs > 0 {
+                let difference = abs(millis - track.durationMs)
+                if difference < 4000 {
+                    score += 1.5
+                } else if difference > 20000 {
+                    score -= 2
+                }
             }
-            if score >= 3, score > (best?.score ?? 0) {
+            if score >= 4, score > (best?.score ?? 0) {
                 best = (score, preview)
             }
         }

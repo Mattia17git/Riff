@@ -49,6 +49,9 @@
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>spotify</string>
+		<string>altstore</string>
+		<string>sidestore</string>
+		<string>apple-magnifier</string>
 	</array>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>

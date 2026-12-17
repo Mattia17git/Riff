@@ -65,6 +65,8 @@ Riff はモノクロです。ブラックかホワイトのテーマを選べま
 
 ## インストール
 
+iPhone でインストールページを開いてください：[mattia17git.github.io/Riff](https://mattia17git.github.io/Riff/)。AltStore、SideStore、TrollStore からワンタップでインストールでき、新しいバージョンが出ると Riff が知らせてくれます。
+
 1. [Releases](https://github.com/Mattia17git/Riff/releases/latest) から最新の `Riff-x.y.z-N.ipa` をダウンロードします。
 2. [AltStore](https://altstore.io)、[SideStore](https://sidestore.io)、[Sideloadly](https://sideloadly.io)、[TrollStore](https://github.com/opa334/TrollStore) のいずれかでインストールします。
 3. Riff を開き、ウェルカム画面の案内に従います。

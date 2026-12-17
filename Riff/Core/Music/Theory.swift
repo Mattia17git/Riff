@@ -131,6 +131,7 @@ struct StrumPattern: Identifiable, Hashable {
 
 struct PlayingOption: Identifiable, Hashable {
     enum Kind: String {
+        case recorded
         case easiest
         case original
         case downTuned
@@ -175,7 +176,7 @@ struct PlayingOption: Identifiable, Hashable {
 }
 
 enum Arranger {
-    static func options(for chords: [Chord], key: MusicalKey) -> [PlayingOption] {
+    static func options(for chords: [Chord], key: MusicalKey, preferredCapo: Int = 0) -> [PlayingOption] {
         guard !chords.isEmpty else { return [] }
 
         let originalScore = score(chords)
@@ -190,11 +191,14 @@ enum Arranger {
         }
 
         var options: [PlayingOption] = []
-        let easiestShapes = chords.map { $0.transposed(by: -bestCapo) }
-        options.append(PlayingOption(kind: .easiest, tuning: .standard, capo: bestCapo, shapes: easiestShapes, difficulty: score(easiestShapes)))
-
-        if bestCapo != 0 {
-            options.append(PlayingOption(kind: .original, tuning: .standard, capo: 0, shapes: chords, difficulty: originalScore))
+        if preferredCapo > 0 {
+            let recordedShapes = chords.map { $0.transposed(by: -preferredCapo) }
+            options.append(PlayingOption(kind: .recorded, tuning: .standard, capo: preferredCapo, shapes: recordedShapes, difficulty: score(recordedShapes)))
+        }
+        options.append(PlayingOption(kind: .original, tuning: .standard, capo: 0, shapes: chords, difficulty: originalScore))
+        if bestCapo != 0 && bestCapo != preferredCapo {
+            let easiestShapes = chords.map { $0.transposed(by: -bestCapo) }
+            options.append(PlayingOption(kind: .easiest, tuning: .standard, capo: bestCapo, shapes: easiestShapes, difficulty: score(easiestShapes)))
         }
 
         let downShapes = chords.map { $0.transposed(by: 1) }

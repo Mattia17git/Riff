@@ -65,6 +65,8 @@ Riff ब्लैक एंड व्हाइट है: काली या �
 
 ## इंस्टॉल करें
 
+अपने iPhone पर इंस्टॉल पेज खोलें: [mattia17git.github.io/Riff](https://mattia17git.github.io/Riff/)। वहाँ से AltStore, SideStore या TrollStore से एक टैप में इंस्टॉल करें, और नया वर्शन आने पर Riff खुद बताता है।
+
 1. [Releases](https://github.com/Mattia17git/Riff/releases/latest) से नई `Riff-x.y.z-N.ipa` डाउनलोड करें।
 2. इसे [AltStore](https://altstore.io), [SideStore](https://sidestore.io), [Sideloadly](https://sideloadly.io) या [TrollStore](https://github.com/opa334/TrollStore) से इंस्टॉल करें।
 3. Riff खोलें और स्वागत स्क्रीन के निर्देश मानें।

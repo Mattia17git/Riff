@@ -226,3 +226,19 @@
 "sheet.bridge" = "Бридж";
 "discover.try" = "Песни с проверенными аккордами";
 "discover.try.subtitle" = "Аккорды, проверенные вручную";
+
+"way.recorded" = "Как в записи";
+"song.chords.soundsAs" = "Звучит как %@";
+"settings.updates" = "Обновления";
+"update.auto" = "Проверять автоматически";
+"update.check" = "Проверить обновления";
+"update.upToDate" = "Актуальная версия";
+"update.failed" = "Не удалось проверить";
+"update.availableShort" = "Доступна версия %@";
+"update.title" = "Доступно обновление";
+"update.body" = "Riff %@ (сборка %d) готов к установке.";
+"update.whatsNew" = "Что нового";
+"update.direct" = "Установить";
+"update.with" = "Обновить через %@";
+"update.page" = "Открыть страницу загрузки";
+"update.later" = "Не сейчас";

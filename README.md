@@ -159,17 +159,46 @@ The audio is analyzed on your iPhone and never uploaded.
 
 ## Install
 
-Every push to `main` builds a fresh IPA with GitHub Actions and publishes it on the [Releases](https://github.com/Mattia17git/Riff/releases/latest) page.
+Open the install page on your iPhone:
 
-1. Download the latest `Riff-x.y.z-N.ipa` from [Releases](https://github.com/Mattia17git/Riff/releases/latest).
-2. Sideload it with one of these:
-   - [AltStore](https://altstore.io) or [SideStore](https://sidestore.io)
-   - [Sideloadly](https://sideloadly.io)
-   - [TrollStore](https://github.com/opa334/TrollStore) on supported iOS versions
-3. Open Riff and follow the welcome screen.
+### [mattia17git.github.io/Riff](https://mattia17git.github.io/Riff/)
+
+| Option | How it works | Updates |
+|:--|:--|:--|
+| Add to AltStore | One tap adds the Riff source to [AltStore](https://altstore.io) and installs the app | New versions show up in AltStore |
+| Add to SideStore | Same as AltStore, using [SideStore](https://sidestore.io) | New versions show up in SideStore |
+| Install with TrollStore | One tap on devices with [TrollStore](https://github.com/opa334/TrollStore) | Riff tells you when a new build is out |
+| Download IPA | For [Sideloadly](https://sideloadly.io) or any other tool | Riff tells you when a new build is out |
+| Install | The native "Install Riff?" prompt, no other app needed | Only on signed builds, see below |
+
+Riff also checks GitHub for new builds on its own and offers the update with the installer you have. You can turn this off in Settings → Updates.
+
+<details>
+<summary>Direct install with the native iOS prompt</summary>
+
+<br>
+
+iOS only shows its own install prompt for apps signed by Apple, so this needs a paid Apple Developer account. Every device has to be registered in that account.
+
+1. In the Apple Developer portal create an App ID `app.riff.guitar`, register your devices and make an Ad Hoc provisioning profile with them.
+2. Export your distribution certificate as a `.p12` file.
+3. Add three repository secrets:
+   - `IOS_CERTIFICATE_P12`: the `.p12` file in base64
+   - `IOS_CERTIFICATE_PASSWORD`: its password
+   - `IOS_PROVISIONING_PROFILE`: the `.mobileprovision` file in base64
+
+On Windows you can get the base64 text with:
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("C:\path\to\file.p12")) | Set-Clipboard
+```
+
+The next build signs a second IPA and the Install button appears on the page.
+
+</details>
 
 > [!NOTE]
-> The IPA is unsigned. Your sideloading tool signs it with your own Apple ID, so no developer account is needed.
+> The install page is published with GitHub Pages. Turn it on once in Settings → Pages → Source: GitHub Actions.
 
 <br>
 

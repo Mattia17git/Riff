@@ -4,11 +4,13 @@ struct SettingsView: View {
     @Environment(AppSettings.self) private var settings
     @Environment(SpotifyService.self) private var spotify
     @Environment(LibraryStore.self) private var library
+    @Environment(UpdateService.self) private var updates
 
     @State private var confirmClear = false
 
     var body: some View {
         @Bindable var settings = settings
+        @Bindable var updates = updates
         NavigationStack {
             Form {
                 Section("settings.appearance".localized) {
@@ -90,6 +92,24 @@ struct SettingsView: View {
                 }
                 .themedRow()
 
+                if updates.isAvailable {
+                    Section("settings.updates".localized) {
+                        Toggle("update.auto".localized, isOn: $updates.autoCheck)
+                        Button {
+                            Task { await updates.check(userInitiated: true) }
+                        } label: {
+                            HStack {
+                                Text("update.check".localized)
+                                    .foregroundStyle(Color.primary)
+                                Spacer()
+                                updateStatus
+                            }
+                        }
+                        .disabled(updates.status == .checking)
+                    }
+                    .themedRow()
+                }
+
                 Section("settings.general".localized) {
                     Toggle("settings.haptics".localized, isOn: $settings.hapticsEnabled)
                     Button("settings.showWelcome".localized) {
@@ -125,6 +145,28 @@ struct SettingsView: View {
                     library.clearHistory()
                 }
             }
+        }
+    }
+
+    @ViewBuilder
+    private var updateStatus: some View {
+        switch updates.status {
+        case .idle:
+            EmptyView()
+        case .checking:
+            ProgressView()
+        case .upToDate:
+            Text("update.upToDate".localized)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
+        case .available:
+            Text("update.availableShort".localizedFormat(updates.latest?.version ?? ""))
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(Color.primary)
+        case .failed:
+            Text("update.failed".localized)
+                .font(.subheadline)
+                .foregroundStyle(.secondary)
         }
     }
 }

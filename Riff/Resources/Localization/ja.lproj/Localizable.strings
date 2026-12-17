@@ -226,3 +226,19 @@
 "sheet.bridge" = "ブリッジ";
 "discover.try" = "コード確認済みの曲";
 "discover.try.subtitle" = "手作業で確認したコード譜";
+
+"way.recorded" = "原曲どおり";
+"song.chords.soundsAs" = "実音 %@";
+"settings.updates" = "アップデート";
+"update.auto" = "自動でアップデートを確認";
+"update.check" = "アップデートを確認";
+"update.upToDate" = "最新です";
+"update.failed" = "確認できませんでした";
+"update.availableShort" = "バージョン %@ があります";
+"update.title" = "アップデートがあります";
+"update.body" = "Riff %@（ビルド %d）をインストールできます。";
+"update.whatsNew" = "新機能";
+"update.direct" = "今すぐインストール";
+"update.with" = "%@ でアップデート";
+"update.page" = "ダウンロードページを開く";
+"update.later" = "あとで";

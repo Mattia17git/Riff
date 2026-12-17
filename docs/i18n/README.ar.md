@@ -87,6 +87,8 @@ Riff بالأبيض والأسود: اختر السمة السوداء أو ال
 
 ## التثبيت
 
+افتح صفحة التثبيت على جهاز iPhone: [mattia17git.github.io/Riff](https://mattia17git.github.io/Riff/). يمكنك التثبيت منها بلمسة واحدة عبر AltStore أو SideStore أو TrollStore، وسيخبرك Riff عند صدور إصدار جديد.
+
 1. نزّل أحدث ملف `Riff-x.y.z-N.ipa` من صفحة [Releases](https://github.com/Mattia17git/Riff/releases/latest).
 2. ثبّته باستخدام [AltStore](https://altstore.io) أو [SideStore](https://sidestore.io) أو [Sideloadly](https://sideloadly.io) أو [TrollStore](https://github.com/opa334/TrollStore).
 3. افتح Riff واتبع شاشة الترحيب.

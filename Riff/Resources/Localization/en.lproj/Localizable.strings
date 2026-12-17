@@ -226,3 +226,19 @@
 "sheet.bridge" = "Bridge";
 "discover.try" = "Songs with verified chords";
 "discover.try.subtitle" = "Hand-checked chord sheets";
+
+"way.recorded" = "As recorded";
+"song.chords.soundsAs" = "Sounds as %@";
+"settings.updates" = "Updates";
+"update.auto" = "Check for updates automatically";
+"update.check" = "Check for updates";
+"update.upToDate" = "Up to date";
+"update.failed" = "Couldn't check";
+"update.availableShort" = "Version %@ available";
+"update.title" = "Update available";
+"update.body" = "Riff %@ (build %d) is ready to install.";
+"update.whatsNew" = "What's new";
+"update.direct" = "Install now";
+"update.with" = "Update with %@";
+"update.page" = "Open download page";
+"update.later" = "Not now";

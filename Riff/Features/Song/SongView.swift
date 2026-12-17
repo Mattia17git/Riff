@@ -206,7 +206,7 @@ struct SongView: View {
             if analysis.isVerified {
                 sheetSection(analysis: analysis, option: option)
             }
-            chordsSection(option: option, activeShape: activeShape)
+            chordsSection(analysis: analysis, option: option, activeShape: activeShape)
             if !analysis.segments.isEmpty {
                 progressionSection(analysis: analysis, option: option, active: active)
             }
@@ -324,7 +324,7 @@ struct SongView: View {
         .surface()
     }
 
-    private func chordsSection(option: PlayingOption, activeShape: Chord?) -> some View {
+    private func chordsSection(analysis: SongAnalysis, option: PlayingOption, activeShape: Chord?) -> some View {
         VStack(alignment: .leading, spacing: 12) {
             SectionHeader(title: "song.chords.title".localized, subtitle: "song.chords.subtitle".localized)
             LazyVGrid(columns: [GridItem(.adaptive(minimum: 96), spacing: 10)], spacing: 10) {
@@ -333,7 +333,12 @@ struct SongView: View {
                         Haptics.tap()
                         selectedChord = chord
                     } label: {
-                        ChordCard(chord: chord, preferFlats: flats(for: option), isHighlighted: chord == activeShape)
+                        ChordCard(
+                            chord: chord,
+                            preferFlats: flats(for: option),
+                            isHighlighted: chord == activeShape,
+                            soundingName: option.kind == .powerChords || option.shapeOffset == 0 ? nil : chord.transposed(by: -option.shapeOffset).name(preferFlats: analysis.key.prefersFlats)
+                        )
                     }
                     .buttonStyle(PressableStyle())
                     .foregroundStyle(Color.primary)

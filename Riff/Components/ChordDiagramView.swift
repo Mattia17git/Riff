@@ -118,6 +118,7 @@ struct ChordCard: View {
     let chord: Chord
     var preferFlats: Bool? = nil
     var isHighlighted = false
+    var soundingName: String? = nil
 
     @Environment(AppSettings.self) private var settings
 
@@ -128,6 +129,13 @@ struct ChordCard: View {
                 .foregroundStyle(isHighlighted ? settings.accent.color : Color.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.7)
+            if let soundingName {
+                Text("song.chords.soundsAs".localizedFormat(soundingName))
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+            }
             if let voicing = ChordLibrary.voicings(for: chord).first {
                 ChordDiagramView(voicing: voicing, showFingers: false)
                     .frame(width: 74, height: 86)

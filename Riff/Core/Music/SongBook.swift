@@ -22,7 +22,7 @@ struct SongSheet: Identifiable {
             ChordSection(name: section.name, chords: section.chords.map { $0.transposed(by: capo) })
         }
         let chords = Arranger.uniqueOrdered(sounding.flatMap(\.chords))
-        return SongAnalysis(key: key, tempo: tempo, segments: [], chords: chords, duration: 0, sections: sounding, isVerified: true)
+        return SongAnalysis(key: key, tempo: tempo, segments: [], chords: chords, duration: 0, sections: sounding, isVerified: true, capo: capo)
     }
 }
 

@@ -226,3 +226,19 @@
 "sheet.bridge" = "Puente";
 "discover.try" = "Canciones con acordes verificados";
 "discover.try.subtitle" = "Hojas de acordes revisadas a mano";
+
+"way.recorded" = "Como en el disco";
+"song.chords.soundsAs" = "Suena como %@";
+"settings.updates" = "Actualizaciones";
+"update.auto" = "Buscar actualizaciones automáticamente";
+"update.check" = "Buscar actualizaciones";
+"update.upToDate" = "Actualizada";
+"update.failed" = "No se pudo comprobar";
+"update.availableShort" = "Versión %@ disponible";
+"update.title" = "Actualización disponible";
+"update.body" = "Riff %@ (build %d) está lista para instalar.";
+"update.whatsNew" = "Novedades";
+"update.direct" = "Instalar ahora";
+"update.with" = "Actualizar con %@";
+"update.page" = "Abrir la página de descarga";
+"update.later" = "Ahora no";

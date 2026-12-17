@@ -226,3 +226,19 @@
 "sheet.bridge" = "桥段";
 "discover.try" = "和弦已核对的歌曲";
 "discover.try.subtitle" = "人工核对的和弦谱";
+
+"way.recorded" = "原录音弹法";
+"song.chords.soundsAs" = "实际音高 %@";
+"settings.updates" = "更新";
+"update.auto" = "自动检查更新";
+"update.check" = "检查更新";
+"update.upToDate" = "已是最新版本";
+"update.failed" = "无法检查";
+"update.availableShort" = "版本 %@ 可用";
+"update.title" = "有可用更新";
+"update.body" = "Riff %@（版本 %d）已可安装。";
+"update.whatsNew" = "新功能";
+"update.direct" = "立即安装";
+"update.with" = "通过 %@ 更新";
+"update.page" = "打开下载页面";
+"update.later" = "以后再说";

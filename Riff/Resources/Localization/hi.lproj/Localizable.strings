@@ -226,3 +226,19 @@
 "sheet.bridge" = "ब्रिज";
 "discover.try" = "जाँचे हुए कॉर्ड्स वाले गाने";
 "discover.try.subtitle" = "हाथ से जाँची गई कॉर्ड शीट";
+
+"way.recorded" = "रिकॉर्डिंग जैसा";
+"song.chords.soundsAs" = "असल में %@ सुनाई देता है";
+"settings.updates" = "अपडेट";
+"update.auto" = "अपडेट अपने आप जाँचें";
+"update.check" = "अपडेट जाँचें";
+"update.upToDate" = "नवीनतम है";
+"update.failed" = "जाँच नहीं हो सकी";
+"update.availableShort" = "वर्शन %@ उपलब्ध है";
+"update.title" = "अपडेट उपलब्ध है";
+"update.body" = "Riff %@ (बिल्ड %d) इंस्टॉल के लिए तैयार है।";
+"update.whatsNew" = "नया क्या है";
+"update.direct" = "अभी इंस्टॉल करें";
+"update.with" = "%@ से अपडेट करें";
+"update.page" = "डाउनलोड पेज खोलें";
+"update.later" = "अभी नहीं";

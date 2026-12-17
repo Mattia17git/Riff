@@ -65,6 +65,8 @@ Riff ist schwarz-weiß: Wähle das schwarze oder das weiße Theme. Ab iOS 26 gib
 
 ## Installation
 
+Öffne die Installationsseite auf deinem iPhone: [mattia17git.github.io/Riff](https://mattia17git.github.io/Riff/). Dort installierst du Riff mit einem Tipp über AltStore, SideStore oder TrollStore, und Riff meldet sich, wenn eine neue Version erscheint.
+
 1. Lade die neueste `Riff-x.y.z-N.ipa` unter [Releases](https://github.com/Mattia17git/Riff/releases/latest) herunter.
 2. Installiere sie mit [AltStore](https://altstore.io), [SideStore](https://sidestore.io), [Sideloadly](https://sideloadly.io) oder [TrollStore](https://github.com/opa334/TrollStore).
 3. Öffne Riff und folge dem Willkommensbildschirm.

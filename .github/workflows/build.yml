@@ -5,13 +5,15 @@ on:
     branches: [main]
     paths-ignore:
       - "**.md"
-      - "docs/**"
+      - "docs/i18n/**"
       - "LICENSE"
       - ".gitignore"
   workflow_dispatch:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: build-${{ github.ref }}
@@ -21,6 +23,9 @@ jobs:
   build:
     name: Build and release
     runs-on: macos-26
+    outputs:
+      ipa: ${{ steps.package.outputs.ipa }}
+      signed: ${{ steps.sign.outputs.ipa }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -68,11 +73,47 @@ jobs:
           echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
           echo "ipa=${IPA}" >> "$GITHUB_OUTPUT"
 
+      - name: Sign for direct install
+        id: sign
+        env:
+          CERTIFICATE: ${{ secrets.IOS_CERTIFICATE_P12 }}
+          CERTIFICATE_PASSWORD: ${{ secrets.IOS_CERTIFICATE_PASSWORD }}
+          PROFILE: ${{ secrets.IOS_PROVISIONING_PROFILE }}
+        run: |
+          if [ -z "$CERTIFICATE" ] || [ -z "$PROFILE" ]; then
+            echo "Signing secrets not set, skipping direct install build"
+            exit 0
+          fi
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PASSWORD=$(uuidgen)
+          echo "$CERTIFICATE" | base64 --decode > "$RUNNER_TEMP/certificate.p12"
+          echo "$PROFILE" | base64 --decode > "$RUNNER_TEMP/profile.mobileprovision"
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/certificate.p12" -P "$CERTIFICATE_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PASSWORD" "$KEYCHAIN" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          IDENTITY=$(security find-identity -v -p codesigning "$KEYCHAIN" | awk 'NR==1 {print $2}')
+          security cms -D -i "$RUNNER_TEMP/profile.mobileprovision" > "$RUNNER_TEMP/profile.plist"
+          /usr/libexec/PlistBuddy -x -c "Print :Entitlements" "$RUNNER_TEMP/profile.plist" > "$RUNNER_TEMP/entitlements.plist"
+          rm -rf Signed
+          mkdir -p Signed/Payload
+          cp -R Payload/Riff.app Signed/Payload/
+          cp "$RUNNER_TEMP/profile.mobileprovision" Signed/Payload/Riff.app/embedded.mobileprovision
+          codesign --force --sign "$IDENTITY" --entitlements "$RUNNER_TEMP/entitlements.plist" --timestamp=none Signed/Payload/Riff.app
+          codesign --verify --deep --strict Signed/Payload/Riff.app
+          SIGNED="Riff-signed-${{ steps.package.outputs.version }}-${{ github.run_number }}.ipa"
+          (cd Signed && zip -qry "../$SIGNED" Payload)
+          echo "ipa=${SIGNED}" >> "$GITHUB_OUTPUT"
+
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: ${{ steps.package.outputs.ipa }}
-          path: ${{ steps.package.outputs.ipa }}
+          name: ipa
+          path: |
+            ${{ steps.package.outputs.ipa }}
+            ${{ steps.sign.outputs.ipa }}
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
@@ -80,13 +121,50 @@ jobs:
           tag_name: v${{ steps.package.outputs.version }}-${{ github.run_number }}
           name: Riff ${{ steps.package.outputs.version }} (build ${{ github.run_number }})
           target_commitish: ${{ github.sha }}
-          files: ${{ steps.package.outputs.ipa }}
+          files: |
+            ${{ steps.package.outputs.ipa }}
+            ${{ steps.sign.outputs.ipa }}
           make_latest: true
-          generate_release_notes: true
           body: |
-            ### Install
-            1. Download **${{ steps.package.outputs.ipa }}** below.
-            2. Sideload it with AltStore, SideStore, Sideloadly or TrollStore.
-            3. Open Riff and follow the welcome screen.
+            ${{ github.event.head_commit.message }}
 
-            The IPA is unsigned. Your sideloading tool signs it with your Apple ID.
+            ---
+
+            ### Install
+            Open https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/ on your iPhone and pick AltStore, SideStore or TrollStore.
+            You can also download **${{ steps.package.outputs.ipa }}** below and sideload it with any tool.
+
+  pages:
+    name: Publish install page
+    needs: build
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download IPA
+        uses: actions/download-artifact@v4
+        with:
+          name: ipa
+          path: dist
+
+      - name: Build install site
+        env:
+          REPOSITORY: ${{ github.repository }}
+          IPA: ${{ needs.build.outputs.ipa }}
+          SIGNED_IPA: ${{ needs.build.outputs.signed }}
+          NOTES: ${{ github.event.head_commit.message }}
+        run: python3 .github/scripts/site.py
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

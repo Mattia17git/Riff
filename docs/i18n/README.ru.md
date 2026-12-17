@@ -65,6 +65,8 @@ Riff чёрно-белый: выбери чёрную или белую тему
 
 ## Установка
 
+Открой страницу установки на iPhone: [mattia17git.github.io/Riff](https://mattia17git.github.io/Riff/). Там Riff ставится в одно касание через AltStore, SideStore или TrollStore, а приложение само сообщит о новой версии.
+
 1. Скачай последний `Riff-x.y.z-N.ipa` на странице [Releases](https://github.com/Mattia17git/Riff/releases/latest).
 2. Установи его через [AltStore](https://altstore.io), [SideStore](https://sidestore.io), [Sideloadly](https://sideloadly.io) или [TrollStore](https://github.com/opa334/TrollStore).
 3. Открой Riff и пройди экран приветствия.
