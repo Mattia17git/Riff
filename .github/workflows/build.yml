@@ -8,6 +8,8 @@ on:
       - "docs/i18n/**"
       - "LICENSE"
       - ".gitignore"
+      - ".github/scripts/**"
+      - ".github/workflows/pages.yml"
   workflow_dispatch:
 
 permissions:
