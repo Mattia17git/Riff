@@ -14,8 +14,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: build-${{ github.ref }}
@@ -208,38 +206,3 @@ jobs:
             ### Install
             Open https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/ on your phone.
             iPhone: AltStore, SideStore, TrollStore or the IPA below. Android: the APK below.
-
-  pages:
-    name: Publish install page
-    needs: [release]
-    if: always() && needs.release.result == 'success'
-    runs-on: ubuntu-latest
-    continue-on-error: true
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Download builds
-        uses: actions/download-artifact@v4
-        with:
-          path: dist
-          merge-multiple: true
-
-      - name: Build install site
-        env:
-          REPOSITORY: ${{ github.repository }}
-          BUILD: ${{ github.run_number }}
-          NOTES: ${{ github.event.head_commit.message }}
-        run: python3 .github/scripts/site.py
-
-      - name: Upload site
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: site
-
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4

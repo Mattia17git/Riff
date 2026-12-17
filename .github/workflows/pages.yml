@@ -6,6 +6,9 @@ on:
     paths:
       - ".github/scripts/**"
       - ".github/workflows/pages.yml"
+  workflow_run:
+    workflows: ["Build apps"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -20,6 +23,7 @@ concurrency:
 jobs:
   pages:
     name: Publish install page
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
