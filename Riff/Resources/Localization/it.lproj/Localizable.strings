@@ -242,3 +242,10 @@
 "update.with" = "Aggiorna con %@";
 "update.page" = "Apri la pagina di download";
 "update.later" = "Non ora";
+
+"theme.materialYou" = "Material You";
+"theme.materialYou.subtitle" = "I colori del tuo sfondo";
+"theme.requiresAndroid12" = "Richiede Android 12";
+"onboarding.appearance.dynamicReady" = "Il tuo telefono supporta i colori Material You.";
+"onboarding.appearance.dynamicUnavailable" = "Material You richiede Android 12. Gli altri temi sono pronti per te.";
+"update.download" = "Scarica aggiornamento";

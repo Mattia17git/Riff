@@ -242,3 +242,10 @@
 "update.with" = "Обновить через %@";
 "update.page" = "Открыть страницу загрузки";
 "update.later" = "Не сейчас";
+
+"theme.materialYou" = "Material You";
+"theme.materialYou.subtitle" = "Цвета ваших обоев";
+"theme.requiresAndroid12" = "Нужен Android 12";
+"onboarding.appearance.dynamicReady" = "Твой телефон поддерживает цвета Material You.";
+"onboarding.appearance.dynamicUnavailable" = "Для Material You нужен Android 12. Остальные темы уже доступны.";
+"update.download" = "Скачать обновление";

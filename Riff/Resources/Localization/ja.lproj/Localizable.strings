@@ -242,3 +242,10 @@
 "update.with" = "%@ でアップデート";
 "update.page" = "ダウンロードページを開く";
 "update.later" = "あとで";
+
+"theme.materialYou" = "Material You";
+"theme.materialYou.subtitle" = "壁紙から取った色";
+"theme.requiresAndroid12" = "Android 12 が必要";
+"onboarding.appearance.dynamicReady" = "お使いのスマートフォンは Material You の配色に対応しています。";
+"onboarding.appearance.dynamicUnavailable" = "Material You には Android 12 が必要です。ほかのテーマはすぐに使えます。";
+"update.download" = "アップデートをダウンロード";

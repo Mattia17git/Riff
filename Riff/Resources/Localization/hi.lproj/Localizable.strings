@@ -242,3 +242,10 @@
 "update.with" = "%@ से अपडेट करें";
 "update.page" = "डाउनलोड पेज खोलें";
 "update.later" = "अभी नहीं";
+
+"theme.materialYou" = "Material You";
+"theme.materialYou.subtitle" = "आपके वॉलपेपर के रंग";
+"theme.requiresAndroid12" = "Android 12 ज़रूरी";
+"onboarding.appearance.dynamicReady" = "आपका फ़ोन Material You रंग सपोर्ट करता है।";
+"onboarding.appearance.dynamicUnavailable" = "Material You के लिए Android 12 चाहिए। बाकी थीम आपके लिए तैयार हैं।";
+"update.download" = "अपडेट डाउनलोड करें";

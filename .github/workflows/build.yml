@@ -1,4 +1,4 @@
-name: Build IPA
+name: Build apps
 
 on:
   push:
@@ -22,12 +22,9 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build:
-    name: Build and release
+  ios:
+    name: Build iOS
     runs-on: macos-26
-    outputs:
-      ipa: ${{ steps.package.outputs.ipa }}
-      signed: ${{ steps.sign.outputs.ipa }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -109,7 +106,7 @@ jobs:
           (cd Signed && zip -qry "../$SIGNED" Payload)
           echo "ipa=${SIGNED}" >> "$GITHUB_OUTPUT"
 
-      - name: Upload artifact
+      - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: ipa
@@ -117,15 +114,91 @@ jobs:
             ${{ steps.package.outputs.ipa }}
             ${{ steps.sign.outputs.ipa }}
 
+  android:
+    name: Build Android
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.11.1"
+
+      - name: Signing key
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          FILE="$RUNNER_TEMP/riff.jks"
+          if [ -n "$KEYSTORE" ]; then
+            echo "$KEYSTORE" | base64 --decode > "$FILE"
+            echo "RIFF_KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "RIFF_KEY_ALIAS=$KEY_ALIAS" >> "$GITHUB_ENV"
+            echo "RIFF_KEY_PASSWORD=${KEY_PASSWORD:-$KEYSTORE_PASSWORD}" >> "$GITHUB_ENV"
+          else
+            echo "::warning::ANDROID_KEYSTORE is not set. This APK uses a one-off key, so it can't update an earlier install."
+            keytool -genkeypair -keystore "$FILE" -storepass riffbuild -keypass riffbuild -alias riff -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Riff" > /dev/null
+            echo "RIFF_KEYSTORE_PASSWORD=riffbuild" >> "$GITHUB_ENV"
+            echo "RIFF_KEY_ALIAS=riff" >> "$GITHUB_ENV"
+            echo "RIFF_KEY_PASSWORD=riffbuild" >> "$GITHUB_ENV"
+          fi
+          echo "RIFF_KEYSTORE=$FILE" >> "$GITHUB_ENV"
+
+      - name: Build APK
+        working-directory: android
+        env:
+          BUILD_NUMBER: ${{ github.run_number }}
+          SPOTIFY_CLIENT_ID: ${{ secrets.SPOTIFY_CLIENT_ID }}
+          RIFF_REPOSITORY: ${{ github.repository }}
+        run: gradle :app:assembleRelease --no-daemon --stacktrace
+
+      - name: Package APK
+        run: |
+          VERSION=$(grep -m1 'MARKETING_VERSION' project.yml | sed -E 's/.*"([0-9.]+)".*/\1/')
+          cp android/app/build/outputs/apk/release/app-release.apk "Riff-${VERSION}-${{ github.run_number }}.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: Riff-*.apk
+
+  release:
+    name: Publish release
+    needs: [ios, android]
+    if: always() && (needs.ios.result == 'success' || needs.android.result == 'success')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download builds
+        uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Read version
+        id: version
+        run: echo "version=$(grep -m1 'MARKETING_VERSION' project.yml | sed -E 's/.*"([0-9.]+)".*/\1/')" >> "$GITHUB_OUTPUT"
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v${{ steps.package.outputs.version }}-${{ github.run_number }}
-          name: Riff ${{ steps.package.outputs.version }} (build ${{ github.run_number }})
+          tag_name: v${{ steps.version.outputs.version }}-${{ github.run_number }}
+          name: Riff ${{ steps.version.outputs.version }} (build ${{ github.run_number }})
           target_commitish: ${{ github.sha }}
-          files: |
-            ${{ steps.package.outputs.ipa }}
-            ${{ steps.sign.outputs.ipa }}
+          files: dist/*
           make_latest: true
           body: |
             ${{ github.event.head_commit.message }}
@@ -133,12 +206,13 @@ jobs:
             ---
 
             ### Install
-            Open https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/ on your iPhone and pick AltStore, SideStore or TrollStore.
-            You can also download **${{ steps.package.outputs.ipa }}** below and sideload it with any tool.
+            Open https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/ on your phone.
+            iPhone: AltStore, SideStore, TrollStore or the IPA below. Android: the APK below.
 
   pages:
     name: Publish install page
-    needs: build
+    needs: [release]
+    if: always() && needs.release.result == 'success'
     runs-on: ubuntu-latest
     continue-on-error: true
     environment:
@@ -148,17 +222,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Download IPA
+      - name: Download builds
         uses: actions/download-artifact@v4
         with:
-          name: ipa
           path: dist
+          merge-multiple: true
 
       - name: Build install site
         env:
           REPOSITORY: ${{ github.repository }}
-          IPA: ${{ needs.build.outputs.ipa }}
-          SIGNED_IPA: ${{ needs.build.outputs.signed }}
+          BUILD: ${{ github.run_number }}
           NOTES: ${{ github.event.head_commit.message }}
         run: python3 .github/scripts/site.py
 

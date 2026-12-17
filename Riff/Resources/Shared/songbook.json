@@ -1,0 +1,414 @@
+[
+  {
+    "title": "Wonderwall",
+    "artist": "Oasis",
+    "capo": 2,
+    "tempo": 87.0,
+    "key": "F#m",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "Em7 G Dsus4 Asus4"
+      },
+      {
+        "name": "prechorus",
+        "chords": "C D Em C D G"
+      },
+      {
+        "name": "chorus",
+        "chords": "C Em G Em"
+      }
+    ]
+  },
+  {
+    "title": "Let It Be",
+    "artist": "The Beatles",
+    "capo": 0,
+    "tempo": 72.0,
+    "key": "C",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "C G Am F C G F C"
+      },
+      {
+        "name": "chorus",
+        "chords": "Am G F C C G F C"
+      }
+    ]
+  },
+  {
+    "title": "Knockin' on Heaven's Door",
+    "artist": "Bob Dylan",
+    "capo": 0,
+    "tempo": 69.0,
+    "key": "G",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "G D Am G D C"
+      },
+      {
+        "name": "chorus",
+        "chords": "G D Am G D C"
+      }
+    ]
+  },
+  {
+    "title": "Hotel California",
+    "artist": "Eagles",
+    "capo": 7,
+    "tempo": 74.0,
+    "key": "Bm",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "Am E G D F C Dm E"
+      },
+      {
+        "name": "chorus",
+        "chords": "F C E Am F C Dm E"
+      }
+    ]
+  },
+  {
+    "title": "Wish You Were Here",
+    "artist": "Pink Floyd",
+    "capo": 0,
+    "tempo": 60.0,
+    "key": "G",
+    "sections": [
+      {
+        "name": "intro",
+        "chords": "Em G Em G Em A Em A G"
+      },
+      {
+        "name": "verse",
+        "chords": "C D Am G D C Am G"
+      }
+    ]
+  },
+  {
+    "title": "Perfect",
+    "artist": "Ed Sheeran",
+    "capo": 1,
+    "tempo": 63.0,
+    "key": "G#",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "G Em C D"
+      },
+      {
+        "name": "chorus",
+        "chords": "Em C G D"
+      }
+    ]
+  },
+  {
+    "title": "Zombie",
+    "artist": "The Cranberries",
+    "capo": 0,
+    "tempo": 84.0,
+    "key": "Em",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "Em C G D"
+      },
+      {
+        "name": "chorus",
+        "chords": "Em C G D"
+      }
+    ]
+  },
+  {
+    "title": "Stand by Me",
+    "artist": "Ben E. King",
+    "capo": 0,
+    "tempo": 118.0,
+    "key": "A",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "A F#m D E A"
+      },
+      {
+        "name": "chorus",
+        "chords": "A F#m D E A"
+      }
+    ]
+  },
+  {
+    "title": "Sweet Home Alabama",
+    "artist": "Lynyrd Skynyrd",
+    "capo": 0,
+    "tempo": 98.0,
+    "key": "D",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "D C G"
+      },
+      {
+        "name": "chorus",
+        "chords": "D C G"
+      }
+    ]
+  },
+  {
+    "title": "Good Riddance (Time of Your Life)",
+    "artist": "Green Day",
+    "capo": 0,
+    "tempo": 95.0,
+    "key": "G",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "G C D"
+      },
+      {
+        "name": "chorus",
+        "chords": "Em D C G"
+      }
+    ]
+  },
+  {
+    "title": "Brown Eyed Girl",
+    "artist": "Van Morrison",
+    "capo": 0,
+    "tempo": 150.0,
+    "key": "G",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "G C G D"
+      },
+      {
+        "name": "chorus",
+        "chords": "C D G Em C D G D"
+      }
+    ]
+  },
+  {
+    "title": "Hallelujah",
+    "artist": "Leonard Cohen",
+    "capo": 0,
+    "tempo": 56.0,
+    "key": "C",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "C Am C Am F G C G C F G Am F G E Am"
+      },
+      {
+        "name": "chorus",
+        "chords": "F Am F C G C"
+      }
+    ]
+  },
+  {
+    "title": "Someone Like You",
+    "artist": "Adele",
+    "capo": 2,
+    "tempo": 67.0,
+    "key": "A",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "G Bm Em C"
+      },
+      {
+        "name": "chorus",
+        "chords": "G D Em C"
+      }
+    ]
+  },
+  {
+    "title": "Viva la Vida",
+    "artist": "Coldplay",
+    "capo": 1,
+    "tempo": 138.0,
+    "key": "G#",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "C D G Em"
+      },
+      {
+        "name": "chorus",
+        "chords": "C D G Em"
+      }
+    ]
+  },
+  {
+    "title": "Creep",
+    "artist": "Radiohead",
+    "capo": 0,
+    "tempo": 92.0,
+    "key": "G",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "G B C Cm"
+      },
+      {
+        "name": "chorus",
+        "chords": "G B C Cm"
+      }
+    ]
+  },
+  {
+    "title": "Smells Like Teen Spirit",
+    "artist": "Nirvana",
+    "capo": 0,
+    "tempo": 117.0,
+    "key": "Fm",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "F5 A#5 G#5 C#5"
+      },
+      {
+        "name": "chorus",
+        "chords": "F5 A#5 G#5 C#5"
+      }
+    ]
+  },
+  {
+    "title": "Wake Me Up",
+    "artist": "Avicii",
+    "capo": 0,
+    "tempo": 124.0,
+    "key": "Bm",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "Bm G D A"
+      },
+      {
+        "name": "chorus",
+        "chords": "Bm G D A"
+      }
+    ]
+  },
+  {
+    "title": "Counting Stars",
+    "artist": "OneRepublic",
+    "capo": 4,
+    "tempo": 122.0,
+    "key": "C#m",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "Am C G F"
+      },
+      {
+        "name": "chorus",
+        "chords": "Am C G F"
+      }
+    ]
+  },
+  {
+    "title": "Hey There Delilah",
+    "artist": "Plain White T's",
+    "capo": 0,
+    "tempo": 104.0,
+    "key": "D",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "D F#m D F#m G A Bm A"
+      },
+      {
+        "name": "chorus",
+        "chords": "D Bm D Bm D"
+      }
+    ]
+  },
+  {
+    "title": "I'm Yours",
+    "artist": "Jason Mraz",
+    "capo": 4,
+    "tempo": 151.0,
+    "key": "B",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "G D Em C"
+      },
+      {
+        "name": "chorus",
+        "chords": "G D Em C"
+      }
+    ]
+  },
+  {
+    "title": "Shape of You",
+    "artist": "Ed Sheeran",
+    "capo": 4,
+    "tempo": 96.0,
+    "key": "C#m",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "Am Dm F G"
+      },
+      {
+        "name": "chorus",
+        "chords": "Am Dm F G"
+      }
+    ]
+  },
+  {
+    "title": "Someone You Loved",
+    "artist": "Lewis Capaldi",
+    "capo": 1,
+    "tempo": 110.0,
+    "key": "C#",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "C E Am G F"
+      },
+      {
+        "name": "chorus",
+        "chords": "C E Am G F"
+      }
+    ]
+  },
+  {
+    "title": "Blinding Lights",
+    "artist": "The Weeknd",
+    "capo": 1,
+    "tempo": 171.0,
+    "key": "Fm",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "Em Bm D A"
+      },
+      {
+        "name": "chorus",
+        "chords": "Em Bm D A"
+      }
+    ]
+  },
+  {
+    "title": "Wonderful Tonight",
+    "artist": "Eric Clapton",
+    "capo": 0,
+    "tempo": 96.0,
+    "key": "G",
+    "sections": [
+      {
+        "name": "verse",
+        "chords": "G D C D"
+      },
+      {
+        "name": "bridge",
+        "chords": "C D G Em C D G"
+      }
+    ]
+  }
+]

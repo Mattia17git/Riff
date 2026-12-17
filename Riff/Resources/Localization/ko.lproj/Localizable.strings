@@ -242,3 +242,10 @@
 "update.with" = "%@로 업데이트";
 "update.page" = "다운로드 페이지 열기";
 "update.later" = "나중에";
+
+"theme.materialYou" = "Material You";
+"theme.materialYou.subtitle" = "배경화면에서 가져온 색상";
+"theme.requiresAndroid12" = "Android 12 필요";
+"onboarding.appearance.dynamicReady" = "이 휴대폰은 Material You 색상을 지원해요.";
+"onboarding.appearance.dynamicUnavailable" = "Material You는 Android 12가 필요해요. 다른 테마는 바로 쓸 수 있어요.";
+"update.download" = "업데이트 다운로드";

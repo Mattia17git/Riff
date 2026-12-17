@@ -242,3 +242,10 @@
 "update.with" = "Update with %@";
 "update.page" = "Open download page";
 "update.later" = "Not now";
+
+"theme.materialYou" = "Material You";
+"theme.materialYou.subtitle" = "Colors from your wallpaper";
+"theme.requiresAndroid12" = "Requires Android 12";
+"onboarding.appearance.dynamicReady" = "Your phone supports Material You colors.";
+"onboarding.appearance.dynamicUnavailable" = "Material You needs Android 12. The other themes are ready for you.";
+"update.download" = "Download update";

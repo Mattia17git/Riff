@@ -1,4 +1,5 @@
 import html
+import re
 import json
 import os
 import pathlib
@@ -15,77 +16,106 @@ site.mkdir(exist_ok=True)
 repository = os.environ["REPOSITORY"]
 owner, name = repository.split("/", 1)
 base = f"https://{owner.lower()}.github.io/{name}/"
-ipa_name = os.environ["IPA"]
-signed_name = os.environ.get("SIGNED_IPA", "").strip()
 notes = os.environ.get("NOTES", "").strip().splitlines()
-summary = notes[0].strip() if notes else "New build of Riff."
+summary = notes[0].strip() if notes and notes[0].strip() else "New build of Riff."
 
-with zipfile.ZipFile(dist / ipa_name) as archive:
-    info_path = next(item for item in archive.namelist() if item.count("/") == 2 and item.endswith(".app/Info.plist"))
-    info = plistlib.loads(archive.read(info_path))
+files = sorted(dist.glob("*")) if dist.exists() else []
+ipa_path = next((item for item in files if item.suffix == ".ipa" and "signed" not in item.name), None)
+signed_path = next((item for item in files if item.suffix == ".ipa" and "signed" in item.name), None)
+apk_path = next((item for item in files if item.suffix == ".apk"), None)
 
-bundle = info["CFBundleIdentifier"]
-version = info["CFBundleShortVersionString"]
-build = str(info["CFBundleVersion"])
-minimum = info.get("MinimumOSVersion", "17.0")
-privacy = {key: value for key, value in info.items() if key.startswith("NS") and key.endswith("UsageDescription")}
+version = re.search(r'MARKETING_VERSION:\s*"?([0-9.]+)', pathlib.Path("project.yml").read_text()).group(1)
+build = os.environ.get("BUILD", "").strip()
+if not build:
+    for item in (ipa_path, apk_path):
+        match = re.search(r"-(\d+)\.(ipa|apk)$", item.name) if item else None
+        if match:
+            build = match.group(1)
+            break
+build = build or "1"
+minimum = "17.0"
+bundle = "app.riff.guitar"
+privacy = {}
 
-shutil.copy(dist / ipa_name, site / "Riff.ipa")
+if ipa_path:
+    with zipfile.ZipFile(ipa_path) as archive:
+        info_path = next(item for item in archive.namelist() if item.count("/") == 2 and item.endswith(".app/Info.plist"))
+        info = plistlib.loads(archive.read(info_path))
+    bundle = info["CFBundleIdentifier"]
+    version = info["CFBundleShortVersionString"]
+    build = str(info["CFBundleVersion"])
+    minimum = info.get("MinimumOSVersion", minimum)
+    privacy = {key: value for key, value in info.items() if key.startswith("NS") and key.endswith("UsageDescription")}
+    shutil.copy(ipa_path, site / "Riff.ipa")
+
+if apk_path:
+    shutil.copy(apk_path, site / "Riff.apk")
+
 shutil.copy(pathlib.Path("docs/assets/icon.png"), site / "icon.png")
 (site / ".nojekyll").write_text("")
 
-size = (site / "Riff.ipa").stat().st_size
 now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 ipa_url = base + "Riff.ipa"
+apk_url = base + "Riff.apk"
 icon_url = base + "icon.png"
 description = (
     "Pick any song and Riff shows you how to play it on guitar: chords, key, tempo, capo, tuning, "
     "strumming and synced lyrics. It also has a tuner, a chord library and a metronome."
 )
 
-source = {
-    "name": "Riff",
-    "identifier": f"io.github.{owner.lower()}.riff",
-    "subtitle": "Every song, ready to play.",
-    "description": description,
-    "iconURL": icon_url,
-    "website": base,
-    "tintColor": "#000000",
-    "apps": [
-        {
-            "name": "Riff",
-            "bundleIdentifier": bundle,
-            "developerName": owner,
-            "subtitle": "Chords, capo and tuning for any song.",
-            "localizedDescription": description,
-            "iconURL": icon_url,
-            "tintColor": "#000000",
-            "category": "entertainment",
-            "screenshots": [],
-            "versions": [
-                {
-                    "version": version,
-                    "buildVersion": build,
-                    "date": now,
-                    "localizedDescription": summary,
-                    "downloadURL": ipa_url,
-                    "size": size,
-                    "minOSVersion": minimum,
-                }
-            ],
-            "appPermissions": {"entitlements": [], "privacy": privacy},
-            "version": version,
-            "versionDate": now,
-            "versionDescription": summary,
-            "downloadURL": ipa_url,
-            "size": size,
-        }
-    ],
-    "news": [],
-}
-(site / "apps.json").write_text(json.dumps(source, indent=2, ensure_ascii=False), encoding="utf-8")
+if ipa_path:
+    size = (site / "Riff.ipa").stat().st_size
+    source = {
+        "name": "Riff",
+        "identifier": f"io.github.{owner.lower()}.riff",
+        "subtitle": "Every song, ready to play.",
+        "description": description,
+        "iconURL": icon_url,
+        "website": base,
+        "tintColor": "#000000",
+        "apps": [
+            {
+                "name": "Riff",
+                "bundleIdentifier": bundle,
+                "developerName": owner,
+                "subtitle": "Chords, capo and tuning for any song.",
+                "localizedDescription": description,
+                "iconURL": icon_url,
+                "tintColor": "#000000",
+                "category": "entertainment",
+                "screenshots": [],
+                "versions": [
+                    {
+                        "version": version,
+                        "buildVersion": build,
+                        "date": now,
+                        "localizedDescription": summary,
+                        "downloadURL": ipa_url,
+                        "size": size,
+                        "minOSVersion": minimum,
+                    }
+                ],
+                "appPermissions": {"entitlements": [], "privacy": privacy},
+                "version": version,
+                "versionDate": now,
+                "versionDescription": summary,
+                "downloadURL": ipa_url,
+                "size": size,
+            }
+        ],
+        "news": [],
+    }
+    (site / "apps.json").write_text(json.dumps(source, indent=2, ensure_ascii=False), encoding="utf-8")
 
-update = {"version": version, "build": int(build), "date": now, "notes": summary, "ipa": ipa_url, "signed": bool(signed_name)}
+update = {
+    "version": version,
+    "build": int(build),
+    "date": now,
+    "notes": summary,
+    "ipa": ipa_url if ipa_path else None,
+    "apk": apk_url if apk_path else None,
+    "signed": bool(signed_path),
+}
 (site / "update.json").write_text(json.dumps(update, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
@@ -106,9 +136,9 @@ icons = {
     "download": '<path d="M12 4v10m0 0l-4-4m4 4l4-4M6 20h12" />',
 }
 
-buttons = []
-if signed_name:
-    shutil.copy(dist / signed_name, site / "Riff-signed.ipa")
+ios_buttons = []
+if signed_path:
+    shutil.copy(signed_path, site / "Riff-signed.ipa")
     manifest = {
         "items": [
             {
@@ -123,19 +153,30 @@ if signed_name:
     }
     with open(site / "manifest.plist", "wb") as handle:
         plistlib.dump(manifest, handle)
-    buttons.append(("Install", "itms-services://?action=download-manifest&url=" + encoded(base + "manifest.plist"), "Native iOS install", "install"))
+    ios_buttons.append(("Install", "itms-services://?action=download-manifest&url=" + encoded(base + "manifest.plist"), "Native iOS install", "install"))
 
-buttons += [
-    ("AltStore", "altstore://source?url=" + encoded(base + "apps.json"), "Adds the source, updates included", "altstore"),
-    ("SideStore", "sidestore://source?url=" + encoded(base + "apps.json"), "Adds the source, updates included", "sidestore"),
-    ("TrollStore", "apple-magnifier://install?url=" + encoded(ipa_url), "Permanent install in one tap", "trollstore"),
-    ("Download IPA", ipa_url, "For Sideloadly or any other tool", "download"),
-]
+if ipa_path:
+    ios_buttons += [
+        ("AltStore", "altstore://source?url=" + encoded(base + "apps.json"), "Adds the source, updates included", "altstore"),
+        ("SideStore", "sidestore://source?url=" + encoded(base + "apps.json"), "Adds the source, updates included", "sidestore"),
+        ("TrollStore", "apple-magnifier://install?url=" + encoded(ipa_url), "Permanent install in one tap", "trollstore"),
+        ("Download IPA", ipa_url, "For Sideloadly or any other tool", "download"),
+    ]
+
+android_buttons = []
+if apk_path:
+    android_buttons += [
+        ("Download APK", apk_url, "Android 8 or later, Material You on Android 12", "android"),
+        ("Obtainium", "obtainium://add/" + f"https://github.com/{repository}", "Installs Riff and keeps it updated", "obtainium"),
+    ]
+
+icons["android"] = '<path d="M7 10h10v8a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1zM7 9a5 5 0 0 1 10 0M9 6L8 4m7 2l1-2" /><circle cx="10" cy="7.5" r=".5" /><circle cx="14" cy="7.5" r=".5" />'
 
 logos = {
     "altstore": "https://github.com/altstoreio.png?size=120",
     "sidestore": "https://github.com/SideStore.png?size=120",
     "trollstore": "https://raw.githubusercontent.com/opa334/TrollStore/main/TrollStore/Resources/AppIcon60x60@2x.png",
+    "obtainium": "https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/icon_small.png",
 }
 
 
@@ -150,14 +191,28 @@ def button(label, link, hint, icon, primary):
           <i>›</i>
         </a>"""
 
-rows = "\n".join(button(label, link, hint, icon, index == 0) for index, (label, link, hint, icon) in enumerate(buttons))
+ios_rows = "\n".join(button(label, link, hint, icon, index == 0) for index, (label, link, hint, icon) in enumerate(ios_buttons))
+android_rows = "\n".join(button(label, link, hint, icon, index == 0) for index, (label, link, hint, icon) in enumerate(android_buttons))
+sections = ""
+if ios_rows:
+    sections += f"""    <section class="platform" id="ios">
+      <h2>iPhone</h2>
+{ios_rows}
+    </section>
+"""
+if android_rows:
+    sections += f"""    <section class="platform" id="android">
+      <h2>Android</h2>
+{android_rows}
+    </section>
+"""
 shots = "\n".join(
     f'        <img src="screen-{screen}.svg" alt="{screen}" loading="lazy">'
     for screen in ["song", "tuner", "chords", "discover", "lyrics", "welcome"]
     if (site / f"screen-{screen}.svg").exists()
 )
 features = [
-    ("Chords for any song", "Key, tempo and chords, read on your iPhone from a short preview."),
+    ("Chords for any song", "Key, tempo and chords, read on your phone from a short preview."),
     ("Capo and tuning", "Which fret, which strings, and the easiest way to play it."),
     ("Tuner", "Auto string detection, 10 tunings and reference tones."),
     ("Synced lyrics", "Lyrics follow your Spotify playback line by line."),
@@ -174,7 +229,7 @@ page = f"""<!DOCTYPE html>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <title>Riff for iPhone</title>
+  <title>Install Riff</title>
   <meta name="description" content="Every song, ready to play.">
   <meta property="og:title" content="Riff">
   <meta property="og:description" content="Every song, ready to play.">
@@ -248,21 +303,22 @@ page = f"""<!DOCTYPE html>
         <span class="pill">Version {html.escape(version)}</span>
         <span class="pill">Build {html.escape(build)}</span>
         <span class="pill">iOS {html.escape(minimum)}+</span>
+        <span class="pill">Android 8+</span>
       </div>
     </section>
 
     <div class="desktop-note">
       <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5" /><path d="M11 18h2" /></svg>
-      <span>Open this page in Safari on your iPhone to install Riff.</span>
+      <span>Open this page on your phone to install Riff.</span>
     </div>
 
-    <h2>Install</h2>
-{rows}
+    <div class="installs">
+{sections}    </div>
 
     <h2>How to install</h2>
     <div class="steps">
-      <div class="step">Open this page in Safari on your iPhone.</div>
-      <div class="step">Pick the store you already use. AltStore and SideStore keep Riff updated for you.</div>
+      <div class="step">Open this page on your phone. On iPhone, use Safari.</div>
+      <div class="step">On iPhone pick AltStore, SideStore or TrollStore. On Android download the APK, or add Riff to Obtainium so it updates on its own.</div>
       <div class="step">Open Riff and follow the welcome screen.</div>
     </div>
     </div>
@@ -283,6 +339,12 @@ page = f"""<!DOCTYPE html>
       <a href="https://github.com/{html.escape(repository)}">Source code</a> · <a href="https://github.com/{html.escape(repository)}/releases">All releases</a>
     </footer>
   </main>
+  <script>
+    if (/android/i.test(navigator.userAgent)) {{
+      var android = document.getElementById("android");
+      if (android) android.parentNode.insertBefore(android, android.parentNode.firstChild);
+    }}
+  </script>
 </body>
 </html>
 """

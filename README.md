@@ -6,7 +6,7 @@
 
 ### Every song, ready to play.
 
-Pick any track from Spotify and Riff shows you how to play it on guitar: chords, key, tempo, capo, tuning, strumming and synced lyrics.<br>
+An iPhone and Android app for guitar players. Pick any track from Spotify and Riff shows you how to play it: chords, key, tempo, capo, tuning, strumming and synced lyrics.<br>
 It also has a tuner and a metronome.
 
 [![Build](https://img.shields.io/github/actions/workflow/status/Mattia17git/Riff/build.yml?style=for-the-badge&label=build&logo=githubactions&logoColor=white)](https://github.com/Mattia17git/Riff/actions)
@@ -15,6 +15,8 @@ It also has a tuner and a metronome.
 [![Stars](https://img.shields.io/github/stars/Mattia17git/Riff?style=for-the-badge&color=F5B83D)](https://github.com/Mattia17git/Riff/stargazers)
 
 ![iOS 17+](https://img.shields.io/badge/iOS-17%2B-000000?style=flat-square&logo=apple&logoColor=white)
+![Android 8+](https://img.shields.io/badge/Android-8%2B-3DDC84?style=flat-square&logo=android&logoColor=white)
+![Material 3](https://img.shields.io/badge/Material-3-757575?style=flat-square&logo=materialdesign&logoColor=white)
 ![Swift](https://img.shields.io/badge/Swift-5-F05138?style=flat-square&logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI-0A84FF?style=flat-square&logo=swift&logoColor=white)
 ![Liquid Glass](https://img.shields.io/badge/Liquid%20Glass-iOS%2026-7FDBFF?style=flat-square)
@@ -90,8 +92,8 @@ Sample-accurate clicks, accented downbeat, 2/4 to 6/8, tap tempo, and it keeps p
 </td>
 <td valign="top">
 
-### Black, white and Liquid Glass
-A monochrome look with no color in the way. Pick black or white, and on iOS 26 Riff also unlocks Liquid Glass.
+### Black, white, Liquid Glass and Material You
+A monochrome look with no color in the way. Pick black or white. On iOS 26 Riff also unlocks Liquid Glass, and on Android 12 Material You colors from your wallpaper.
 
 </td>
 </tr>
@@ -153,15 +155,18 @@ The audio is analyzed on your iPhone and never uploaded.
 |:--|:--|:--|
 | Black | Pure black, high contrast | iOS 17 and later |
 | White | Clean white, high contrast | iOS 17 and later |
-| Liquid Glass | Neutral glass cards, buttons and tab bar | iOS 26 and later |
+| Liquid Glass | Neutral glass cards, buttons and tab bar | iPhone, iOS 26 and later |
+| Material You | Colors from your wallpaper, Material 3 components | Android 12 and later |
 
 <br>
 
 ## Install
 
-Open the install page on your iPhone:
+Open the install page on your phone:
 
 ### [mattia17git.github.io/Riff](https://mattia17git.github.io/Riff/)
+
+iPhone:
 
 | Option | How it works | Updates |
 |:--|:--|:--|
@@ -171,7 +176,14 @@ Open the install page on your iPhone:
 | Download IPA | For [Sideloadly](https://sideloadly.io) or any other tool | Riff tells you when a new build is out |
 | Install | The native "Install Riff?" prompt, no other app needed | Only on signed builds, see below |
 
-Riff also checks GitHub for new builds on its own and offers the update with the installer you have. You can turn this off in Settings → Updates.
+Android:
+
+| Option | How it works | Updates |
+|:--|:--|:--|
+| Download APK | Open the file and allow installs from your browser when Android asks | Riff tells you when a new build is out |
+| Obtainium | One tap adds Riff to [Obtainium](https://github.com/ImranR98/Obtainium) | Obtainium installs new versions on its own |
+
+Riff also checks GitHub for new builds by itself. You can turn this off in Settings → Updates.
 
 <details>
 <summary>Direct install with the native iOS prompt</summary>
@@ -226,22 +238,27 @@ The app owner needs Spotify Premium. Playback control from Riff also needs Premi
 
 ## Build it yourself
 
+The iPhone app (`Riff/`, SwiftUI) and the Android app (`android/`, Kotlin and Jetpack Compose with Material 3) live in the same repository. They share the 12 translations in `Riff/Resources/Localization` and the songbook in `Riff/Resources/Shared/songbook.json`, so a text or a chord sheet changed there changes in both apps.
+
 ### With GitHub Actions (no Mac needed)
 
 The workflow in [`.github/workflows/build.yml`](.github/workflows/build.yml):
 
-1. runs on a `macos-26` runner with the latest stable Xcode,
-2. generates the Xcode project from [`project.yml`](project.yml) with XcodeGen,
-3. builds an unsigned Release `.app` and packs it into an `.ipa`,
-4. uploads it as an artifact and publishes a GitHub Release.
+1. builds the iPhone app on a `macos-26` runner: XcodeGen generates the project from [`project.yml`](project.yml), Xcode builds an unsigned `.ipa`,
+2. builds the Android app on Linux with Gradle into a signed `.apk`, at the same time,
+3. publishes both in one GitHub Release with the same version and build number,
+4. updates the install page.
 
 It runs on every push to `main` and can be started by hand from the Actions tab.
 
 | Secret | Required | What it does |
 |:--|:--:|:--|
-| `SPOTIFY_CLIENT_ID` | No | Bakes your Client ID into the build so users don't have to paste it |
+| `SPOTIFY_CLIENT_ID` | No | Bakes your Client ID into both apps so users don't have to paste it |
+| `ANDROID_KEYSTORE` | Recommended | Base64 of your Android signing key. Without it every APK has a new key and can't update the previous install |
+| `ANDROID_KEYSTORE_PASSWORD` | With the key | Its password |
+| `ANDROID_KEY_ALIAS` | With the key | The key alias |
 
-### On a Mac
+### On a Mac (iPhone)
 
 ```bash
 brew install xcodegen
@@ -251,16 +268,20 @@ open Riff.xcodeproj
 
 Requires Xcode 26 or later. The deployment target is iOS 17.
 
+### On any computer (Android)
+
+Open the `android` folder in Android Studio, or run `gradle :app:assembleDebug` from it. Requires JDK 17. The minimum version is Android 8.
+
 <br>
 
 ## Tech stack
 
 <p>
-  <img src="https://skillicons.dev/icons?i=swift,apple,githubactions" alt="Swift, Apple, GitHub Actions">
+  <img src="https://skillicons.dev/icons?i=swift,kotlin,apple,androidstudio,githubactions" alt="Swift, Kotlin, Apple, Android, GitHub Actions">
 </p>
 
-- SwiftUI with the Observation framework
-- AVFoundation and Accelerate for audio, FFT and pitch detection
+- SwiftUI on iPhone, Kotlin with Jetpack Compose and Material 3 on Android
+- AVFoundation and Accelerate on iPhone, AudioRecord, AudioTrack and MediaCodec on Android
 - AuthenticationServices for Spotify sign-in with PKCE
 - Spotify Web API, LRCLIB for lyrics, iTunes Search API for previews
 - XcodeGen and GitHub Actions for builds
@@ -269,7 +290,9 @@ Requires Xcode 26 or later. The deployment target is iOS 17.
 <summary>Project structure</summary>
 
 ```
-Riff
+android                  Android app, Kotlin and Jetpack Compose
+└── app/src/main/java    audio, core, music, services, ui
+Riff                     iPhone app, SwiftUI
 ├── App                  entry point, root view, tab bar
 ├── Components           chord diagrams, fretboard, shared views
 ├── Core
@@ -288,7 +311,7 @@ Riff
 │   ├── Metronome
 │   ├── Settings
 │   └── Spotify
-└── Resources            assets, Info.plist, 12 localizations
+└── Resources            assets, Info.plist, 12 localizations and the songbook, shared with Android
 ```
 
 </details>

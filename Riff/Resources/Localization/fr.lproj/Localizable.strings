@@ -242,3 +242,10 @@
 "update.with" = "Mettre à jour avec %@";
 "update.page" = "Ouvrir la page de téléchargement";
 "update.later" = "Plus tard";
+
+"theme.materialYou" = "Material You";
+"theme.materialYou.subtitle" = "Les couleurs de ton fond d'écran";
+"theme.requiresAndroid12" = "Nécessite Android 12";
+"onboarding.appearance.dynamicReady" = "Ton téléphone prend en charge les couleurs Material You.";
+"onboarding.appearance.dynamicUnavailable" = "Material You nécessite Android 12. Les autres thèmes sont prêts pour toi.";
+"update.download" = "Télécharger la mise à jour";

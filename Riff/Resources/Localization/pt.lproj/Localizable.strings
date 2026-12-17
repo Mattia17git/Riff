@@ -242,3 +242,10 @@
 "update.with" = "Atualizar com %@";
 "update.page" = "Abrir página de download";
 "update.later" = "Agora não";
+
+"theme.materialYou" = "Material You";
+"theme.materialYou.subtitle" = "As cores do seu papel de parede";
+"theme.requiresAndroid12" = "Requer Android 12";
+"onboarding.appearance.dynamicReady" = "Seu celular é compatível com as cores Material You.";
+"onboarding.appearance.dynamicUnavailable" = "Material You precisa do Android 12. Os outros temas estão prontos para você.";
+"update.download" = "Baixar atualização";

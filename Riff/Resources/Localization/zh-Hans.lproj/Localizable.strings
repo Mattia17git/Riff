@@ -242,3 +242,10 @@
 "update.with" = "通过 %@ 更新";
 "update.page" = "打开下载页面";
 "update.later" = "以后再说";
+
+"theme.materialYou" = "Material You";
+"theme.materialYou.subtitle" = "取自壁纸的颜色";
+"theme.requiresAndroid12" = "需要 Android 12";
+"onboarding.appearance.dynamicReady" = "你的手机支持 Material You 配色。";
+"onboarding.appearance.dynamicUnavailable" = "Material You 需要 Android 12。其他主题已为你准备好。";
+"update.download" = "下载更新";

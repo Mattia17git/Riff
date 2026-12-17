@@ -242,3 +242,10 @@
 "update.with" = "التحديث عبر %@";
 "update.page" = "فتح صفحة التنزيل";
 "update.later" = "ليس الآن";
+
+"theme.materialYou" = "Material You";
+"theme.materialYou.subtitle" = "ألوان من خلفية شاشتك";
+"theme.requiresAndroid12" = "يتطلب Android 12";
+"onboarding.appearance.dynamicReady" = "هاتفك يدعم ألوان Material You.";
+"onboarding.appearance.dynamicUnavailable" = "يتطلب Material You نظام Android 12. السمات الأخرى جاهزة لك.";
+"update.download" = "تنزيل التحديث";
